@@ -12,6 +12,7 @@ This file is maintained automatically by the vibecode skill. It records recommen
 | 2026-11-10 | experiment | v1.3: measure-don't-guess split into internal (keep/discard) vs product-facing (advise with evidence, user decides) | structural | — | PENDING | Matches intended semantics: agent measures, user decides on product changes |
 | 2026-11-11 | experiment | Smoke test: mini-swe-agent + GLM-5.3-Flash (uzh-rwf instance) runs SWE-bench Verified rollouts and grades with the official harness | `mini-extra swebench --subset verified --slice 0:5 -w 1` + `swebench.harness.run_evaluation` | pipeline didn't exist → 5/5 rollouts, 5/5 resolved | KEPT (pipeline) | n=5 proves the chain works, not a skill effect; next: baseline with/without skill on a fixed split |
 | 2026-11-16 | experiment | v1.4: Phips companion, visual/UX verification, isolated environments, docs-in-same-commit, full-suite-before-push | structural; adherence unmeasured | — | PENDING | From real friction (user paste-in prompt); adherence baseline decides what the optimizer may touch |
+| 2026-11-16 | experiment | A/B baseline: skill vs no-skill on 20 fixed train-pool instances, GLM-5.3-Flash, `-w 1`, official grader | `scripts/run_eval.py --arm none\|skill --ids-from split:train:20` | scheduled 2026-11-16 22:00 | PENDING | Measures resolve-rate delta + trajectory adherence (test-first, suite, preamble) on real repos; gates the SkillOpt-Lite loop |
 
 ## Rules
 
