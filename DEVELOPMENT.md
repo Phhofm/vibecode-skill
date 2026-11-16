@@ -1,6 +1,6 @@
 # DEVELOPMENT.md
 
-Development log of **Philip Hofmann (Phips)**, senior full-stack developer — appears as **"Phips recommends"** during development.
+Development log of **Philip Hofmann (Phips)**, senior full-stack developer — appears as **"Phips:"** during development.
 
 This file is maintained automatically by the vibecode skill. It records recommendations and measured experiments — hypothesis, metric + exact command, before → after — with their outcomes (ACCEPTED / REJECTED by the user, KEPT / DISCARDED by measurement), so nothing is decided on vibes and nothing goes stale. This is the single log: progress, decisions, and experiments live here, nowhere else.
 
@@ -11,7 +11,7 @@ This file is maintained automatically by the vibecode skill. It records recommen
 | 2026-11-10 | experiment | v1.2: added Git workflow section (dev branch, verified increments, no unasked pushes) | structural; adherence unmeasured | — | PENDING | User-requested default; measures commit quality, not presence of git rules |
 | 2026-11-10 | experiment | v1.3: measure-don't-guess split into internal (keep/discard) vs product-facing (advise with evidence, user decides) | structural | — | PENDING | Matches intended semantics: agent measures, user decides on product changes |
 | 2026-11-11 | experiment | Smoke test: mini-swe-agent + GLM-5.3-Flash (uzh-rwf instance) runs SWE-bench Verified rollouts and grades with the official harness | `mini-extra swebench --subset verified --slice 0:5 -w 1` + `swebench.harness.run_evaluation` | pipeline didn't exist → 5/5 rollouts, 5/5 resolved | KEPT (pipeline) | n=5 proves the chain works, not a skill effect; next: baseline with/without skill on a fixed split |
-| 2026-11-16 | experiment | v1.4: Phips recommends persona, visual/UX verification, isolated environments, docs-in-same-commit, full-suite-before-push | structural; adherence unmeasured | — | PENDING | From real friction (user paste-in prompt); adherence baseline decides what the optimizer may touch |
+| 2026-11-16 | experiment | v1.4: Phips companion, visual/UX verification, isolated environments, docs-in-same-commit, full-suite-before-push | structural; adherence unmeasured | — | PENDING | From real friction (user paste-in prompt); adherence baseline decides what the optimizer may touch |
 
 ## Rules
 

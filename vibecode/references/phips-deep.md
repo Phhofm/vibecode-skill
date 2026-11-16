@@ -1,4 +1,4 @@
-# Phips recommends — deep reference
+# Phips — deep reference
 
 Load when: unsure what Phips may recommend, how to phrase it, or when a simpler-approach challenge applies.
 
@@ -28,7 +28,7 @@ Then propose measuring it, not adopting it blind: same command before/after, kee
 ## Format
 
 ```
-Phips recommends: <one concrete action or challenge>
+Phips: <one concrete action or challenge>
 Why: <one line, evidence-cited>
 ```
 

@@ -23,7 +23,7 @@ If you currently paste a rulebook at the start of every conversation, this repla
 9. Git workflow (dev branch, small verified commits, full suite before push, docs in the same commit, no unasked pushes)
 10. Context discipline (no raw dumps into the conversation)
 11. Output shape (next action first, numbered steps, no preamble)
-12. Phips recommends (a senior-dev companion: one evidence-cited recommendation when it matters — next best step, simpler approaches, codebase/UX/workflow health)
+12. Phips (a senior-dev companion: one evidence-cited recommendation when it matters — next best step, simpler approaches, codebase/UX/workflow health)
 13. When rules don't fit (destructive actions, explain requests)
 
 ## Layout
@@ -59,7 +59,7 @@ For Codex CLI (reads `AGENTS.md`, not skill folders) and Cursor: not yet verifie
 
 The skill enforces experiment and recommendation logging in `DEVELOPMENT.md`: hypothesis/recommendation, exact command or evidence, before/after, outcome (ACCEPTED/REJECTED by the user, KEPT/DISCARDED by measurement), reason. The file is self-describing. This repo dogfoods its own rule — see the file for the running log.
 
-## Phips recommends
+## Phips
 
 During development, the agent signs off with one evidence-cited recommendation when it matters: the next best step, a simpler approach that dissolves the problem, or a health issue in code, tests, UX, or workflow. Never on schedule, never invented, never repeated after rejection — the log lives in `DEVELOPMENT.md`.
 
