@@ -46,24 +46,14 @@ No — this is standalone. If you also have ponytail, superpowers, i-have-adhd, 
 
 ## Install
 
-Copy the `vibecode/` folder into your agent's skills directory:
-
 ```bash
-# Kilo (global / project)
-cp -r vibecode ~/.kilo/skills/
-cp -r vibecode .kilo/skills/
-
-# Claude Code
-cp -r vibecode ~/.claude/skills/
-
-# Cursor
-cp -r vibecode ~/.cursor/skills/
-
-# Codex / agents standard
-cp -r vibecode ~/.agents/skills/
+./install.sh        # installs to all detected agents (Kilo, Claude Code, opencode)
+./install.sh kilo   # or explicit targets: kilo | claude | opencode
 ```
 
-The skill auto-triggers on coding tasks via its description; no per-conversation prompting needed.
+Re-run after every skill update — the installer replaces the old copy and prints where. Verified paths: `~/.kilo/skills/`, `~/.claude/skills/`, `~/.config/opencode/skills/`.
+
+For Codex CLI (reads `AGENTS.md`, not skill folders) and Cursor: not yet verified — a generated AGENTS.md variant is on the roadmap. PRs welcome.
 
 ## Measure, don't guess
 
