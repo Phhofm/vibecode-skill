@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 1.5
+version: 1.5.1
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -35,7 +35,7 @@ Stop at the first rung that holds:
 1. Does this need to exist? Speculative = skip it, say so in one line.
 2. Already in this codebase? Reuse it — look before you write; re-implementing what lives a few files over is the most common slop.
 3. Stdlib or native platform feature? Use it.
-4. Already-installed dependency covers it? Use it. Never add a new one for what a few lines do.
+4. Already-installed dependency covers it? Use it. Never add a new one for what a few lines do. Harness capabilities (built-in tools, MCP servers) follow the same ladder: use what exists, never require what doesn't — a missing capability gets stated honestly and worked around, so the skill works identically on a bare harness.
 5. One line? One line.
 6. Only then: the minimum code that works.
 
