@@ -100,7 +100,7 @@ def main(argv=None):
     ap.add_argument("--ids-from", default="split:train:20",
                     help="split:TRAIN|VAL|TEST[:n] or comma-separated ids")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", default="openai/GLM-5.3-Flash")
+    ap.add_argument("--model", default="openai/vllm/GLM-5.3-Flash")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--skip-rollout", action="store_true",
                     help="grade existing preds.json only")
