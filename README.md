@@ -37,6 +37,19 @@ Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, and 
 
 If a rule conflicts: security wins over correctness, correctness over simplicity, simplicity over brevity. Your instructions always win over the skill.
 
+## Measured results
+
+One A/B on real repos (2026-11-17): **20 SWE-bench Verified instances** (fixed, seeded split), identical scaffold and instances in both arms — the only variable was the skill. Agent: [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent), one request in flight, graded by the official SWE-bench harness. Model: GLM-5.3-Flash served behind an OpenAI-compatible gateway.
+
+| | without vibecode | with vibecode |
+|---|---|---|
+| Resolved (official grading) | 18/20 | **20/20** |
+| Test-runner invocations | 1437 | 1652 (+15%) |
+| `git diff` inspections | 274 | 389 (+42%) |
+| Avg agent steps | 78 | 76 |
+
+Honest caveats: n=20 is suggestive, not conclusive; the model is strong without the skill (90% baseline). The behavioral delta — more verification at zero overhead — is the reproducible part. Full log with every experiment: `DEVELOPMENT.md`. Reproduce: `scripts/run_eval.py` + `scripts/splits.json`.
+
 ## Provenance
 
 Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers (TDD, debugging, verification), i-have-adhd, context-mode, VibeSec — plus my own field-tested rules (visual/UX verification, isolated environments, docs discipline, long-running-job resilience, the Phips companion, the harness-capability ladder). Standalone by design: nothing else required.
@@ -45,8 +58,8 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 
 - [x] v1.5: Phips companion, visual/UX verification, isolated environments, docs discipline, long-running-job resilience
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
-- [ ] A/B adherence baseline (skill vs no-skill, 20+20 real repos) — running now, gates everything below
-- [ ] SkillOpt-Lite optimization pass, only if the baseline shows room
+- [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
+- [ ] SkillOpt-Lite optimization pass, only if it holds the score at fewer tokens
 - [ ] AGENTS.md variant for Codex CLI and other non-skill agents
 
 ## License
