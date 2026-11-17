@@ -135,3 +135,24 @@ def test_extract_failed_samples_handles_missing_traj(tmp_path: Path):
     run_dir.mkdir(parents=True)
     out = tmp_path / "failed"
     assert run_eval.extract_failed_samples(run_dir, ["x__x-9"], out) == 0
+
+
+# --- select_skill_text ----------------------------------------------------
+
+
+def test_select_skill_text_uses_candidate_file_when_given(tmp_path: Path):
+    cand = tmp_path / "candidate.md"
+    cand.write_text("# Candidate skill v2")
+    text = run_eval.select_skill_text("skill", str(cand))
+    assert text == "# Candidate skill v2"
+
+
+def test_select_skill_text_falls_back_to_repo_skill():
+    text = run_eval.select_skill_text("skill", None)
+    assert "VibeCode" in text
+
+
+def test_select_skill_text_none_arm_has_no_skill():
+    assert run_eval.select_skill_text("none", None) == ""
+    cand = tmp_path_stub = "/nonexistent/candidate.md"
+    assert run_eval.select_skill_text("none", cand) == ""

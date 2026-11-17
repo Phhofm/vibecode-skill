@@ -94,9 +94,20 @@ def extract_failed_samples(run_dir, failed_ids, out_dir):
     return written
 
 
+def select_skill_text(arm, skill_file):
+    """Candidate skill file wins; else the repo skill for --arm skill; else none."""
+    if arm != "skill":
+        return ""
+    if skill_file:
+        return Path(skill_file).read_text()
+    return SKILL_PATH.read_text()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--arm", choices=["skill", "none"], required=True)
+    ap.add_argument("--skill-file", default=None,
+                    help="candidate skill markdown; overrides the repo skill for --arm skill")
     ap.add_argument("--ids-from", default="split:train:20",
                     help="split:TRAIN|VAL|TEST[:n] or comma-separated ids")
     ap.add_argument("--out", required=True)
@@ -137,7 +148,7 @@ def main(argv=None):
         ]
         if args.arm == "skill":
             base_template = _base_system_template()
-            overlay = build_overlay(base_template, SKILL_PATH.read_text())
+            overlay = build_overlay(base_template, select_skill_text(args.arm, args.skill_file))
             overlay_path = out / "skill_overlay.yaml"
             overlay_path.write_text(_to_yaml(overlay))
             cmd += ["-c", "swebench.yaml", "-c", str(overlay_path)]
