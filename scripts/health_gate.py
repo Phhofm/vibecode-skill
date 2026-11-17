@@ -6,7 +6,8 @@ env = dict(
     for l in open(os.path.expanduser("~/.config/mini-swe-agent/.env")).read().splitlines()
     if "=" in l
 )
-req = urllib.request.Request("https://bifrost.gpu04.ius.uzh.ch/v1/models")
+base = env["OPENAI_API_BASE"].strip()
+req = urllib.request.Request(base + "/models")
 req.add_header("Authorization", "Bearer " + env["OPENAI_API_KEY"].strip())
 r = urllib.request.urlopen(req, timeout=10)
-print("health gate: HTTP", r.status)
+print("health gate: HTTP", r.status, "->", base)
