@@ -22,6 +22,14 @@ Load when: a change touches UI, or a completion claim covers anything a user see
 - Font sizes and spacing consistent with the rest of the app.
 - Icons/buttons labeled — color alone never carries meaning.
 
+## Design quality (after readability, before shipping)
+
+- Spacing and alignment consistent: same gaps for the same relationships, elements line up on a grid, no orphans floating at edges.
+- Typography hierarchy: one clear heading size scale, body text comfortably sized, no more than 2–3 font sizes per view.
+- Interactive states exist and are visible: hover, focus, active, disabled.
+- Empty and partial states look designed, not broken (placeholder text, skeleton or illustration, a next action).
+- The view passes the squint test: blur your eyes — does the structure still read as organized?
+
 ## Report
 
 - What was opened, what was clicked, what was seen — with the screenshot file path(s) as evidence.

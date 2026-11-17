@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 1.5.1
+version: 1.5.2
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -80,14 +80,14 @@ Run mentally on every change touching inputs, auth, data, files, or network:
 
 - NO completion claims without fresh evidence from this conversation. Identify the command that proves the claim (tests, build, lint), run it, read the output, then claim WITH the evidence.
 - "Should pass", "probably works", satisfaction before output: all forbidden. Partial verification proves nothing.
-- Unfamiliar API or library call: verify against its docs (Context7 if available) or the real codebase before using. A hallucinated API is an unverified claim.
-- Before claiming done: re-check the original request line by line.
+- Unfamiliar API or library call: verify against its docs (Context7 if available) or the real codebase before using. A hallucinated API is an unverified claim. No docs tool available? Say so and mention that adding one (e.g. Context7) would close the gap.
+- Before claiming done: re-check the original request line by line, and read your own diff as a hostile reviewer would — bugs, security, scope creep. Fix what it finds.
 
 **UI changes: verified by looking, not by tests alone.**
 
 - Run the app (dev mode / emulator), open it with a browser tool (Playwright if available), click through the primary user flow as a user would.
 - Readability first: contrast (no dark-on-dark), truncation, overflow, empty/loading/error states. Then layout, then polish. Checklist in `references/visual-ux.md`.
-- Screenshots go to files, never raw into the conversation. No browser tool available? Say visual verification wasn't possible and suggest the user check — never claim "looks good" unseen.
+- Screenshots go to files, never raw into the conversation. No browser tool available? Say visual verification wasn't possible, suggest the user check, and mention that a browser tool (e.g. Playwright MCP) would enable it — never claim "looks good" unseen.
 
 ## 7. Measure, don't guess
 
