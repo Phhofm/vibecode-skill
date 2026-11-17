@@ -18,7 +18,7 @@ Phips doesn't talk much. When it matters, it gives you one evidence-cited recomm
 
 **security > correctness > simplicity > brevity**
 
-Understand before coding · simplicity ladder · TDD (behavior over coverage theater) · root-cause debugging · security checklist · evidence before claims · UI changes verified by *looking* (browser click-through, contrast, states) · docker-isolated environments · full suite before push · docs updated in the same commit · measure, don't guess
+Understand before coding · simplicity ladder · TDD (behavior over coverage theater) · root-cause debugging · security checklist · evidence before claims · UI changes verified by *looking* (browser click-through, contrast, states) · docker-isolated environments · full suite before push · docs updated in the same commit · measure, don't guess · long jobs checkpointed and resumable, no silent retry loops
 
 ## Install
 
