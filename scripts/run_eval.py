@@ -202,8 +202,10 @@ def _grade(preds, out, ids):
     )
     report_path = REPO / f"openai__GLM-5.3-Flash.{out.name}.json"
     if not report_path.exists():
-        # harness names the report by model id extracted from config; find newest
-        candidates = sorted(REPO.glob("*.json"), key=lambda p: p.stat().st_mtime)
+        # model name in the report filename varies (e.g. vllm prefix); match by run_id
+        candidates = sorted(REPO.glob(f"*.{out.name}.json"), key=lambda p: p.stat().st_mtime)
+        if not candidates:
+            raise SystemExit(f"no grading report found for run_id {out.name!r}")
         report_path = candidates[-1]
     report = json.loads(report_path.read_text())
     return report
