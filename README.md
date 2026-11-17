@@ -1,18 +1,16 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.2-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode-green.svg)](#install)
 
-One skill instead of five. A rulebook for LLM coding agents that makes vibe coding actually good — written by a full-stack developer who codes with LLMs every day.
-
-**Made by Philip Hofmann — my friends call me Phips.**
+A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
 
 ## Meet Phips
 
-I use LLMs to build software all day, and I kept pasting the same five skills and prompt paragraphs into every conversation. So I distilled everything I actually want into one skill — and gave it a face: during development, the agent signs off as **Phips**, like a senior developer friend sitting next to you.
+I use LLMs to build software, and I kept pasting the same five skills and prompt paragraphs into every conversation. So I distilled everything I actually want into one skill — and gave it a face: during development, the agent signs off as **Phips**, like a senior developer friend sitting next to you.
 
-Phips doesn't talk much. When it matters, it gives you one evidence-cited recommendation: the next best step, a simpler approach that dissolves the problem, or something it noticed in your code, tests, UX, or workflow. Never filler, never invented, never repeated after you declined it.
+Phips doesn't talk much. When it matters, it gives you one evidence-cited recommendation: the next best step, a simpler approach that dissolves the problem, or something it noticed in your code, tests, UX, or workflow. Never filler, never repeated after you declined it.
 
 ## The rules in one breath
 
@@ -27,7 +25,7 @@ Understand before coding · simplicity ladder · TDD (behavior over coverage the
 ./install.sh kilo     # or: kilo | claude | opencode
 ```
 
-Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, and opencode — it auto-triggers on coding tasks, no per-conversation prompting.
+Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, and opencode — it auto-triggers on coding tasks, no per-conversation prompting. The installer also writes a two-line reminder into your agent's instruction file (`AGENTS.md` / `CLAUDE.md`) so the skill reliably loads in every session.
 
 ## How it works
 
@@ -41,13 +39,13 @@ If a rule conflicts: security wins over correctness, correctness over simplicity
 
 ## Provenance
 
-Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers (TDD, debugging, verification), i-have-adhd, context-mode, VibeSec — plus my own field-tested rules (visual/UX verification, isolated environments, the Phips companion). Standalone by design: nothing else required.
+Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers (TDD, debugging, verification), i-have-adhd, context-mode, VibeSec — plus my own field-tested rules (visual/UX verification, isolated environments, docs discipline, long-running-job resilience, the Phips companion, the harness-capability ladder). Standalone by design: nothing else required.
 
 ## Roadmap
 
-- [x] v1.4: Phips companion, visual/UX verification, isolated environments, docs discipline
+- [x] v1.5: Phips companion, visual/UX verification, isolated environments, docs discipline, long-running-job resilience
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
-- [ ] A/B adherence baseline (skill vs no-skill, real repos) — runs nightly, gates everything below
+- [ ] A/B adherence baseline (skill vs no-skill, 20+20 real repos) — running now, gates everything below
 - [ ] SkillOpt-Lite optimization pass, only if the baseline shows room
 - [ ] AGENTS.md variant for Codex CLI and other non-skill agents
 
