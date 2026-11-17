@@ -196,7 +196,6 @@ def _grade(preds, out, ids):
             "--split", "test",
             "--run_id", out.name,
             "--max_workers", "2",
-            "--cache_level", "env",
         ],
         check=True,
         cwd=REPO,
