@@ -32,4 +32,6 @@ Phips: <one concrete action or challenge>
 Why: <one line, evidence-cited>
 ```
 
-Nothing pending → "Phips: nothing pending." No filler, no repeat, no recommendation without evidence.
+The label is always exactly `Phips:` in any language — never localized ("Phips sagt:", "Phips sagt" variants, translations of "says"). The content after the label follows the user's language: German window → German recommendations, English window → English ones. The label is the heartbeat's fixed signal; mixing it up breaks drift detection.
+
+Nothing pending → "Phips: nichts weiter steht an." (German) / "Phips: nothing pending." (English) — label fixed, content localized. No filler, no repeat, no recommendation without evidence.

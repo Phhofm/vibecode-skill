@@ -78,7 +78,7 @@ def test_check_fails_when_installed_version_is_stale(tmp_path: Path):
     make_agent_dirs(tmp_path)
     assert run_script(tmp_path).returncode == 0
     stale = tmp_path / ".kilo" / "skills" / "vibecode" / "SKILL.md"
-    stale.write_text(stale.read_text().replace("version: 1.6", "version: 0.9"))
+    stale.write_text(stale.read_text().replace(f"version: {REPO_VERSION}", "version: 0.9"))
     check = run_script(tmp_path, "--check")
     assert check.returncode == 1, check.stdout + check.stderr
 
