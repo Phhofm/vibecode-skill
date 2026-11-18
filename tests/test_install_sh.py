@@ -1,0 +1,97 @@
+"""Tests for install.sh --check — verifies installed skill version and
+instruction-block presence per agent target.
+
+Runs the real script via bash with a sandboxed HOME; no network, no agent
+processes involved.
+"""
+
+import os
+import subprocess
+from pathlib import Path
+
+REPO = Path(__file__).parent.parent
+INSTALL = REPO / "install.sh"
+
+AGENT_ROOTS = (".kilo", ".claude", ".config/opencode")
+
+REPO_VERSION = (
+    (REPO / "vibecode" / "SKILL.md").read_text().split("version: ")[1].splitlines()[0]
+)
+
+
+def run_script(home: Path, *args: str) -> subprocess.CompletedProcess:
+    env = {"HOME": str(home), "PATH": os.environ["PATH"]}
+    return subprocess.run(
+        ["bash", str(INSTALL), *args],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+
+def make_agent_dirs(home: Path) -> None:
+    for root in AGENT_ROOTS:
+        (home / root).mkdir(parents=True)
+
+
+def install_block_marker(instruction: Path) -> str:
+    return instruction.read_text().splitlines()[1]
+
+
+def test_check_passes_after_fresh_install(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    check = run_script(tmp_path, "--check")
+    assert check.returncode == 0, check.stdout + check.stderr
+    for name in ("kilo", "claude", "opencode"):
+        assert name in check.stdout
+    assert "block" in check.stdout
+    assert REPO_VERSION in check.stdout  # installed version matches repo version
+
+
+def test_check_fails_when_skill_not_installed(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    check = run_script(tmp_path, "--check")
+    assert check.returncode == 1, check.stdout + check.stderr
+
+
+def test_check_fails_when_installed_version_is_stale(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    stale = tmp_path / ".kilo" / "skills" / "vibecode" / "SKILL.md"
+    stale.write_text(stale.read_text().replace("version: 1.6", "version: 0.9"))
+    check = run_script(tmp_path, "--check")
+    assert check.returncode == 1, check.stdout + check.stderr
+
+
+def test_check_fails_when_instruction_block_missing(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    instr = tmp_path / ".claude" / "CLAUDE.md"
+    instr.write_text("unrelated content, no installer block")
+    check = run_script(tmp_path, "--check")
+    assert check.returncode == 1, check.stdout + check.stderr
+
+
+def test_check_skips_agents_without_install_dir(tmp_path: Path):
+    check = run_script(tmp_path, "--check")
+    assert check.returncode == 0, check.stdout + check.stderr
+    for name in ("kilo", "claude", "opencode"):
+        assert f"{name}: agent not installed - skipped" in check.stdout
+
+
+def test_check_fails_for_present_agent_with_missing_skill(tmp_path: Path):
+    (tmp_path / ".kilo").mkdir()
+    check = run_script(tmp_path, "--check")
+    assert check.returncode == 1, check.stdout + check.stderr
+    assert "kilo: skill missing" in check.stdout
+    assert "claude: agent not installed - skipped" in check.stdout
+
+
+def test_check_accepts_explicit_targets(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    check = run_script(tmp_path, "--check", "kilo")
+    assert check.returncode == 0, check.stdout + check.stderr
+    assert "kilo" in check.stdout and "opencode" not in check.stdout

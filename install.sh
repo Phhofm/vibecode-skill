@@ -2,6 +2,7 @@
 # Install the vibecode skill into detected coding agents' skill directories.
 # Usage: ./install.sh            # all detected agents
 #        ./install.sh kilo claude opencode   # explicit targets
+#        ./install.sh --check    # report installed version + instruction blocks, exit 1 if stale/missing
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -39,7 +40,37 @@ ensure_instruction() {
   } >> "$file"
 }
 
+check() {
+  local fail=0 name dir instr iv
+  echo "vibecode check (repo v$VERSION):"
+  for name in "$@"; do
+    dir="${TARGETS[$name]:-}"
+    if [ -z "$dir" ]; then echo "  $name: unknown target (kilo|claude|opencode)"; fail=1; continue; fi
+    if [ ! -d "$(dirname "$dir")" ]; then echo "  $name: agent not installed - skipped"; continue; fi
+    instr="${INSTRUCTIONS[$name]}"
+    iv=$(grep -m1 '^version:' "$dir/$SRC/SKILL.md" 2>/dev/null | awk '{print $2}' || true)
+    if [ ! -f "$dir/$SRC/SKILL.md" ]; then
+      echo "  $name: skill missing ($dir/$SRC)"; fail=1
+    elif [ "$iv" != "$VERSION" ]; then
+      echo "  $name: stale (installed ${iv:-none}, repo v$VERSION) - re-run ./install.sh"; fail=1
+    elif ! grep -qF "$MARK_START" "$instr" 2>/dev/null; then
+      echo "  $name: v$VERSION, instruction block missing ($instr) - re-run ./install.sh"; fail=1
+    else
+      echo "  $name: v$VERSION, block yes - OK"
+    fi
+  done
+  return "$fail"
+}
+
 if [ $# -gt 0 ]; then SELECTED=("$@"); else SELECTED=(kilo claude opencode); fi
+
+if [ "${SELECTED[0]}" = "--check" ]; then
+  SELECTED=("${SELECTED[@]:1}")
+  if [ ${#SELECTED[@]} -eq 0 ]; then SELECTED=(kilo claude opencode); fi
+  rc=0
+  check "${SELECTED[@]}" || rc=1
+  exit "$rc"
+fi
 
 installed=()
 for name in "${SELECTED[@]}"; do

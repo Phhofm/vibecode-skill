@@ -23,6 +23,7 @@ Understand before coding · simplicity ladder · TDD (behavior over coverage the
 ```bash
 ./install.sh          # all detected agents
 ./install.sh kilo     # or: kilo | claude | opencode
+./install.sh --check  # installed version + instruction blocks per target (exit 1 if stale/missing)
 ```
 
 Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, and opencode — it auto-triggers on coding tasks, no per-conversation prompting. The installer also writes a two-line reminder into your agent's instruction file (`AGENTS.md` / `CLAUDE.md`) so the skill reliably loads in every session.
