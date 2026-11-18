@@ -36,18 +36,35 @@ target_info() {
 MARK_START="# >>> vibecode skill >>>"
 MARK_END="# <<< vibecode skill <<<"
 
+B1="For every coding task (feature, bugfix, refactor, review, debugging, design): first load and follow the **vibecode** skill — its SKILL.md is the operating rulebook."
+B2="On overlap with other instruction files, vibecode's precedence applies (security > correctness > simplicity > brevity). The user in chat always wins."
+B3='Existing repo? Read its progress/decision log (e.g. `DEVELOPMENT.md`) before planning — current state and open tasks live there, not in old chats. No log yet? Create one before starting.'
+
+write_block() {
+  printf '%s\n' "$MARK_START"
+  printf '%s\n' "$B1"
+  printf '%s\n' "$B2"
+  printf '%s\n' "$B3"
+  printf '%s\n' "$MARK_END"
+}
+
 ensure_instruction() {
-  local file="$1"
-  if [ -f "$file" ] && grep -qF "$MARK_START" "$file"; then
-    return 0
-  fi
+  local file="$1" tmp
   mkdir -p "$(dirname "$file")"
-  {
-    printf '\n%s\n' "$MARK_START"
-    printf '%s\n' "For every coding task (feature, bugfix, refactor, review, debugging, design): first load and follow the **vibecode** skill — its SKILL.md is the operating rulebook."
-    printf '%s\n' "On overlap with other instruction files, vibecode's precedence applies (security > correctness > simplicity > brevity). The user in chat always wins."
-    printf '%s\n' "$MARK_END"
-  } >> "$file"
+  if [ -f "$file" ] && grep -qF "$MARK_START" "$file"; then
+    # refresh: replace the installer-owned block between the markers with the
+    # current content, so block edits reach already-installed agents
+    tmp="$file.tmp.$$"
+    awk -v s="$MARK_START" -v e="$MARK_END" -v b1="$B1" -v b2="$B2" -v b3="$B3" '
+      $0 == s { print s; print b1; print b2; print b3; print e; skip = 1; next }
+      skip && $0 == e { skip = 0; next }
+      skip { next }
+      { print }
+    ' "$file" > "$tmp" && mv "$tmp" "$file"
+  else
+    printf '\n' >> "$file"
+    write_block >> "$file"
+  fi
 }
 
 check() {

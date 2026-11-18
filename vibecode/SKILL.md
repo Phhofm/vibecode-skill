@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 1.9
+version: 2.0
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -119,6 +119,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Review `git status` and `git diff` before staging; stage only the files this change touched. Never commit secrets (section 5).
 - Full test suite green before push: local pre-push hook if present, CI on every push as the backstop (hooks can be skipped; CI can't).
 - Docs are part of the change: README/docs updated in the same commit as the behavior they describe. One canonical place — `DEVELOPMENT.md` for progress, decisions, and experiments.
+- Fresh session in an existing repo: `DEVELOPMENT.md` (or the project's equivalent) exists? Read it before planning — current state and open tasks live there, not in old chats. Missing? Create it before starting work (format in §7).
 - Never push unless the user asked. Never force-push or rewrite shared history.
 
 ## 10. Context discipline

@@ -115,6 +115,21 @@ def test_check_accepts_explicit_targets(tmp_path: Path):
     assert "kilo" in check.stdout and "opencode" not in check.stdout
 
 
+LOG_POINTER = "Read its progress/decision log"
+
+
+def test_instruction_block_carries_log_pointer_and_refreshes_on_reinstall(tmp_path: Path):
+    """Fresh install writes the log-pointer line; re-install over a stale block
+    (e.g. from an older installer version) must refresh it, not skip."""
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    instr = tmp_path / ".kilo" / "AGENTS.md"
+    assert LOG_POINTER in instr.read_text()
+    instr.write_text(instr.read_text().replace(LOG_POINTER, "OLD-BLOCK-LINE"))
+    assert run_script(tmp_path).returncode == 0
+    assert LOG_POINTER in instr.read_text()
+
+
 def test_friendly_error_when_required_tool_missing(tmp_path: Path):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
