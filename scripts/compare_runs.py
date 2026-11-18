@@ -1,0 +1,88 @@
+"""Compare two eval run dirs: per-instance outcome diff, McNemar exact p,
+and gross behavior counts from rollout trajectories.
+
+Usage: python scripts/compare_runs.py --a runs/val20/none --b runs/val20/skill
+"""
+
+import argparse
+import glob
+import json
+import math
+from pathlib import Path
+
+
+def load_results(run_dir):
+    rows = [
+        json.loads(line)
+        for line in (Path(run_dir) / "results.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    return {r["id"]: r["success"] for r in rows}
+
+
+def mcnemar_exact(b, c):
+    n = b + c
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, k) for k in range(min(b, c) + 1))
+    return min(1.0, 2 * tail / 2**n)
+
+
+def compare(a, b):
+    if set(a) != set(b):
+        raise ValueError("different instance sets between runs")
+    only_b = sorted(i for i in a if not a[i] and b[i])
+    only_a = sorted(i for i in a if a[i] and not b[i])
+    return {
+        "n": len(a),
+        "a_total": sum(a.values()),
+        "b_total": sum(b.values()),
+        "same": sum(1 for i in a if a[i] == b[i]),
+        "only_b": only_b,
+        "only_a": only_a,
+        "p": mcnemar_exact(len(only_b), len(only_a)),
+    }
+
+
+def adherence(run_dir):
+    tests = diffs = messages = 0
+    for f in glob.glob(str(Path(run_dir) / "rollout" / "*" / "*.traj.json")):
+        msgs = json.loads(Path(f).read_text()).get("messages", [])
+        body = " ".join(str(m.get("content", "")) for m in msgs)
+        tests += (
+            body.count("pytest")
+            + body.count("python -m")
+            + body.count("tox ")
+            + body.count("nosetests")
+        )
+        diffs += body.count("git diff")
+        messages += len(msgs)
+    return {
+        "test_runner_calls": tests,
+        "git_diff_inspections": diffs,
+        "messages": messages,
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--a", required=True, help="first run dir (baseline)")
+    ap.add_argument("--b", required=True, help="second run dir (candidate)")
+    args = ap.parse_args(argv)
+
+    ra, rb = load_results(args.a), load_results(args.b)
+    c = compare(ra, rb)
+    aa, ab = adherence(args.a), adherence(args.b)
+
+    print(f"a: {c['a_total']}/{c['n']}   b: {c['b_total']}/{c['n']}   mcnemar p≈{c['p']:.3f}")
+    print(f"behavior a: tests={aa['test_runner_calls']} diffs={aa['git_diff_inspections']} msgs={aa['messages']}")
+    print(f"behavior b: tests={ab['test_runner_calls']} diffs={ab['git_diff_inspections']} msgs={ab['messages']}")
+    for i in c["only_b"]:
+        print(f"only b solves: {i}")
+    for i in c["only_a"]:
+        print(f"only a solves: {i}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
