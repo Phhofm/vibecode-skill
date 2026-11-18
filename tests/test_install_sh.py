@@ -5,6 +5,8 @@ Runs the real script via bash with a sandboxed HOME; no network, no agent
 processes involved.
 """
 
+import shutil
+
 import os
 import subprocess
 from pathlib import Path
@@ -111,3 +113,18 @@ def test_check_accepts_explicit_targets(tmp_path: Path):
     check = run_script(tmp_path, "--check", "kilo")
     assert check.returncode == 0, check.stdout + check.stderr
     assert "kilo" in check.stdout and "opencode" not in check.stdout
+
+
+def test_friendly_error_when_required_tool_missing(tmp_path: Path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    make_agent_dirs(tmp_path)
+    for tool in ("grep", "cp", "rm", "mkdir", "dirname"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    env = {"HOME": str(tmp_path), "PATH": str(bin_dir)}
+    result = subprocess.run(
+        [shutil.which("bash"), str(INSTALL)], env=env, capture_output=True, text=True, timeout=30
+    )
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "missing required tool" in result.stdout
+    assert "WSL or Git Bash" in result.stdout

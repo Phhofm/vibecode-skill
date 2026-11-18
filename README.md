@@ -30,6 +30,8 @@ Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, open
 
 Targets verified against agent docs: Kilo/claude/opencode use their own skill dirs; Codex reads user skills from the Agent Skills standard location `~/.agents/skills` and global instructions from `~/.codex/AGENTS.md`; pi reads `~/.pi/agent/skills` and `~/.pi/agent/AGENTS.md` (and also honors `~/.agents/skills/`).
 
+Platforms: Linux and macOS run `./install.sh` directly (verified under macOS's stock bash 3.2 — no bash 4+ features used). On Windows, run it from WSL or Git Bash (`bash install.sh`); the script fails with a friendly `missing required tool` hint if the shell lacks the tools instead of a cryptic error.
+
 ## How it works
 
 | File | Role |

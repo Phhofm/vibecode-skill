@@ -6,6 +6,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+for cmd in grep awk cp rm mkdir dirname; do
+  command -v "$cmd" >/dev/null 2>&1 || {
+    echo "missing required tool: $cmd - run this script from WSL or Git Bash (see README)"
+    exit 1
+  }
+done
+
 SRC="vibecode"
 VERSION=$(grep -m1 '^version:' "$SRC/SKILL.md" | awk '{print $2}')
 
