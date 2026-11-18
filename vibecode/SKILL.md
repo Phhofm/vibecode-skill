@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 1.7
+version: 1.8
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -55,6 +55,7 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST — for features, bugfixes, and 
 - REFACTOR: only after green, keep tests green, add no behavior.
 - Exempt: throwaway prototypes, config, docs, trivial one-liners. When unsure, the test wins.
 - Bug fix: failing test reproducing the bug first, then the fix. The test stays as a regression guard.
+- Consistency tests: whenever one fact lives in two places (README badge vs version, config vs docs), add a cheap test asserting they match instead of trusting manual edits.
 - Testing-first on existing projects: check the test state during the §1 analysis. Insufficient? Say so and offer, via Phips: (a) tests for this feature only, (b) characterization tests pinning current behavior of every module the change touches (recommended middle — most safety per effort), (c) an extensive suite (slowest, strongest). Greenfield: TDD as usual, no extra ceremony.
 - The same test fails 3× after different fixes: STOP. Re-read the original spec, name the assumption that's probably wrong, question the architecture. No fourth patch.
 
@@ -83,6 +84,7 @@ Run mentally on every change touching inputs, auth, data, files, or network:
 - "Should pass", "probably works", satisfaction before output: all forbidden. Partial verification proves nothing.
 - Unfamiliar API or library call: verify against its docs (Context7 if available) or the real codebase before using. A hallucinated API is an unverified claim. No docs tool available? Say so each time an unfamiliar API can't be doc-verified (once per task, not per response) and mention that adding one (e.g. Context7) would close the gap.
 - Before claiming done: re-check the original request line by line, and read your own diff as a hostile reviewer would — bugs, security, scope creep. Fix what it finds.
+- Shell scripts and runtime-dependent code: verify against the oldest version you claim to support (bash 3.2 = macOS stock; a container run is the cheap proof), not just the local toolchain.
 
 **UI changes: verified by looking, not by tests alone.**
 
