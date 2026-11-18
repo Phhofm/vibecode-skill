@@ -44,7 +44,9 @@ If a rule conflicts: security wins over correctness, correctness over simplicity
 
 ## Measured results
 
-One A/B on real repos (2026-11-17): **20 SWE-bench Verified instances** (fixed, seeded split), identical scaffold and instances in both arms — the only variable was the skill. Agent: [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent), one request in flight, graded by the official SWE-bench harness. Model: GLM-5.3-Flash served behind an OpenAI-compatible gateway.
+Two A/Bs on real SWE-bench Verified instances (fixed, seeded splits), identical scaffold and instances in both arms — the only variable was the skill. Agent: [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent), graded by the official SWE-bench harness. Model: GLM-5.3-Flash served behind an OpenAI-compatible gateway.
+
+**Train split, 20 instances (2026-11-16, v1.5 skill, one request in flight):**
 
 | | without vibecode | with vibecode |
 |---|---|---|
@@ -53,7 +55,16 @@ One A/B on real repos (2026-11-17): **20 SWE-bench Verified instances** (fixed, 
 | `git diff` inspections | 274 | 389 (+42%) |
 | Avg agent steps | 78 | 76 |
 
-Honest caveats: n=20 is suggestive, not conclusive; the model is strong without the skill (90% baseline). The behavioral delta — more verification at zero overhead — is the reproducible part. Full log with every experiment: `DEVELOPMENT.md`. Reproduce: `scripts/run_eval.py` + `scripts/splits.json`.
+**Validation split, 20 untouched instances (2026-11-18, v2.1 skill, 4 parallel workers):**
+
+| | without vibecode | with vibecode |
+|---|---|---|
+| Resolved (official grading) | 19/20 | 19/20 |
+| Test-runner invocations | 151 | 221 (+46%) |
+| `git diff` inspections | 20 | 60 (3×) |
+| Total agent messages | 1489 | 1524 (+2%) |
+
+Honest caveats: n=20 per arm is suggestive, not conclusive; counting methods differ between the two runs, so compare within a table, not across. The val run is the cleaner split and shows outcome parity at a 95% raw baseline (ceiling — almost nothing left to convert), while the verification-behavior delta replicated and grew (+46% test runs, 3× diff inspections, ~0 step overhead). Honest summary: the skill makes agents verify more at near-zero cost; outcome gains appear where the raw model has headroom (90% baseline), not at 95%. Discordant pairs split 1:1 (django-14534 skill-only, django-14376 none-only). Full log with every experiment: `DEVELOPMENT.md`. Reproduce: `scripts/run_eval.py` + `scripts/splits.json` (`scripts/run_smoke.sh` for the regression tier).
 
 ## Provenance
 
