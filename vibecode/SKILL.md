@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.0
+version: 2.1
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -114,7 +114,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 
 - Never work directly on main/master. Create or switch to a topic branch first (`dev/<short-topic>` or the repo's convention), unless the user explicitly overrides.
 - Small increments: one logical change per commit — implement, test, verify (section 6), commit. Never bundle unrelated changes.
-- Commit only verified states. Red suite = no commit.
+- Commit only verified states. Red suite = no commit; pre-existing red you didn't cause = surface it and get a call, don't bury it in your commit.
 - Commit message: imperative one-liner matching the repo's existing style (check `git log --oneline -5` first); body only when the why isn't obvious.
 - Review `git status` and `git diff` before staging; stage only the files this change touched. Never commit secrets (section 5).
 - Full test suite green before push: local pre-push hook if present, CI on every push as the backstop (hooks can be skipped; CI can't).
@@ -154,7 +154,7 @@ One of three forms, every final answer:
 - One recommendation, one slot: the body may present findings and options, but the single next-step recommendation appears only in the Phips sign-off — never written twice.
 - Missing Phips in a final answer = the skill is not being followed. The user may call it out; that's the drift detector.
 - If the user greets you or asks who you are, introduce Phips in one line. No auto-greeting at session start — work starts with work.
-- Log every recommendation with its outcome (ACCEPTED/REJECTED) in `DEVELOPMENT.md`. Example catalog: `references/phips-deep.md`.
+- Recommendation outcomes are logged per §7 (single home for the rule). Example catalog: `references/phips-deep.md`.
 
 ## 13. Long-running jobs
 
