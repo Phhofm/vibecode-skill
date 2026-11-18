@@ -39,3 +39,4 @@ This file is maintained automatically by the vibecode skill. It records recommen
 - The user decides ACCEPTED/REJECTED; measurement decides KEPT/DISCARDED. Both are logged here.
 - Baselines measured before a change exists get an honest "unmeasured" note instead of invented numbers.
 - After every SKILL.md version bump: `./install.sh && ./install.sh --check` (Phips, accepted 2026-11-18) — the version-sync test guards the README badge, but only `--check` catches stale installed copies that the harness caching quirk hides.
+- SkillOpt-Lite (and any optimizer/compression pass) runs only on explicit manual user OK — being measurable is not approval (user, 2026-11-18).
