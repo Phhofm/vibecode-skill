@@ -219,6 +219,8 @@ def _grade(preds, out, ids):
             raise SystemExit(f"no grading report found for run_id {out.name!r}")
         report_path = candidates[-1]
     report = json.loads(report_path.read_text())
+    # keep the grading report next to its run, not dumped in the repo root
+    report_path.rename(out / report_path.name)
     return report
 
 

@@ -156,3 +156,21 @@ def test_select_skill_text_none_arm_has_no_skill():
     assert run_eval.select_skill_text("none", None) == ""
     cand = tmp_path_stub = "/nonexistent/candidate.md"
     assert run_eval.select_skill_text("none", cand) == ""
+
+
+# --- _grade ----------------------------------------------------------------
+
+
+def test_grade_archives_report_next_to_run(tmp_path: Path, monkeypatch):
+    """The grading report must end up next to the run, not dumped in the repo root."""
+    run_dir = tmp_path / "run"
+    (run_dir / "rollout").mkdir(parents=True)
+    (run_dir / "rollout" / "preds.json").write_text("{}")
+    report = {"resolved_ids": [], "unresolved_ids": []}
+    (tmp_path / "openai__fake-model.run.json").write_text(json.dumps(report))
+    monkeypatch.setattr(run_eval, "REPO", tmp_path)
+    monkeypatch.setattr(run_eval.subprocess, "run", lambda *a, **k: None)
+    got = run_eval._grade({}, run_dir, [])
+    assert got == report
+    assert (run_dir / "openai__fake-model.run.json").exists()
+    assert not (tmp_path / "openai__fake-model.run.json").exists()
