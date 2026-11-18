@@ -34,4 +34,6 @@ Why: <one line, evidence-cited>
 
 The label is always exactly `Phips:` in any language — never localized ("Phips sagt:", "Phips sagt" variants, translations of "says"). The content after the label follows the user's language: German window → German recommendations, English window → English ones. The label is the heartbeat's fixed signal; mixing it up breaks drift detection.
 
+One recommendation, one slot: the answer body may present findings and options, but the single next-step recommendation appears only in the Phips sign-off — never written twice (duplicate slots drift apart; the user reads two different plans).
+
 Nothing pending → "Phips: nichts weiter steht an." (German) / "Phips: nothing pending." (English) — label fixed, content localized. No filler, no repeat, no recommendation without evidence.
