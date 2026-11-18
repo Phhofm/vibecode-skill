@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-1.6-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -16,7 +16,7 @@ Phips doesn't talk much. When it matters, it gives you one evidence-cited recomm
 
 **security > correctness > simplicity > brevity**
 
-Understand before coding · simplicity ladder · TDD (behavior over coverage theater) · root-cause debugging · security checklist · evidence before claims · UI changes verified by *looking* (browser click-through, contrast, states) · docker-isolated environments · full suite before push · docs updated in the same commit · measure, don't guess · long jobs checkpointed and resumable, no silent retry loops
+Understand before coding · simplicity ladder · TDD (behavior over coverage theater, testing-first on existing projects) · root-cause debugging · security checklist · evidence before claims · UI changes verified by *looking* (browser click-through, contrast, states) · docker-isolated environments · full suite before push · docs updated in the same commit · measure, don't guess · long jobs checkpointed and resumable, no silent retry loops · Phips signs off every answer
 
 ## Install
 
