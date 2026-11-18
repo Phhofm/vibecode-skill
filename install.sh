@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the vibecode skill into detected coding agents' skill directories.
 # Usage: ./install.sh            # all detected agents
-#        ./install.sh kilo claude opencode   # explicit targets
+#        ./install.sh kilo claude opencode pi codex   # explicit targets
 #        ./install.sh --check    # report installed version + instruction blocks, exit 1 if stale/missing
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -9,19 +9,22 @@ cd "$(dirname "$0")"
 SRC="vibecode"
 VERSION=$(grep -m1 '^version:' "$SRC/SKILL.md" | awk '{print $2}')
 
-declare -A TARGETS=(
-  [kilo]="$HOME/.kilo/skills"
-  [claude]="$HOME/.claude/skills"
-  [opencode]="$HOME/.config/opencode/skills"
-)
-
-# Instruction file per agent — loaded every session, makes skill loading
-# instructed instead of hoped-for (availability != invocation).
-declare -A INSTRUCTIONS=(
-  [kilo]="$HOME/.kilo/AGENTS.md"
-  [claude]="$HOME/.claude/CLAUDE.md"
-  [opencode]="$HOME/.config/opencode/AGENTS.md"
-)
+# Target triple per agent: skills_dir|instruction_file|agent_root.
+# Instruction file is loaded every session, making skill loading instructed
+# instead of hoped-for (availability != invocation). Verified against agent
+# docs: pi — docs.pi.dev/latest/configuration (agent dir ~/.pi/agent);
+# codex — developers.openai.com/codex/skills (USER skills in ~/.agents/skills)
+# and learn.chatgpt.com AGENTS.md guide (~/.codex/AGENTS.md).
+target_info() {
+  case "$1" in
+    kilo)     echo "$HOME/.kilo/skills|$HOME/.kilo/AGENTS.md|$HOME/.kilo" ;;
+    claude)   echo "$HOME/.claude/skills|$HOME/.claude/CLAUDE.md|$HOME/.claude" ;;
+    opencode) echo "$HOME/.config/opencode/skills|$HOME/.config/opencode/AGENTS.md|$HOME/.config/opencode" ;;
+    pi)       echo "$HOME/.pi/agent/skills|$HOME/.pi/agent/AGENTS.md|$HOME/.pi/agent" ;;
+    codex)    echo "$HOME/.agents/skills|$HOME/.codex/AGENTS.md|$HOME/.codex" ;;
+    *)        return 1 ;;
+  esac
+}
 
 MARK_START="# >>> vibecode skill >>>"
 MARK_END="# <<< vibecode skill <<<"
@@ -41,13 +44,14 @@ ensure_instruction() {
 }
 
 check() {
-  local fail=0 name dir instr iv
+  local fail=0 name dir instr root info iv
   echo "vibecode check (repo v$VERSION):"
   for name in "$@"; do
-    dir="${TARGETS[$name]:-}"
-    if [ -z "$dir" ]; then echo "  $name: unknown target (kilo|claude|opencode)"; fail=1; continue; fi
-    if [ ! -d "$(dirname "$dir")" ]; then echo "  $name: agent not installed - skipped"; continue; fi
-    instr="${INSTRUCTIONS[$name]}"
+    if ! info=$(target_info "$name"); then
+      echo "  $name: unknown target (kilo|claude|opencode|pi|codex)"; fail=1; continue
+    fi
+    IFS='|' read -r dir instr root <<< "$info"
+    if [ ! -d "$root" ]; then echo "  $name: agent not installed - skipped"; continue; fi
     iv=$(grep -m1 '^version:' "$dir/$SRC/SKILL.md" 2>/dev/null | awk '{print $2}' || true)
     if [ ! -f "$dir/$SRC/SKILL.md" ]; then
       echo "  $name: skill missing ($dir/$SRC)"; fail=1
@@ -62,11 +66,11 @@ check() {
   return "$fail"
 }
 
-if [ $# -gt 0 ]; then SELECTED=("$@"); else SELECTED=(kilo claude opencode); fi
+if [ $# -gt 0 ]; then SELECTED=("$@"); else SELECTED=(kilo claude opencode pi codex); fi
 
 if [ "${SELECTED[0]}" = "--check" ]; then
   SELECTED=("${SELECTED[@]:1}")
-  if [ ${#SELECTED[@]} -eq 0 ]; then SELECTED=(kilo claude opencode); fi
+  if [ ${#SELECTED[@]} -eq 0 ]; then SELECTED=(kilo claude opencode pi codex); fi
   rc=0
   check "${SELECTED[@]}" || rc=1
   exit "$rc"
@@ -74,16 +78,18 @@ fi
 
 installed=()
 for name in "${SELECTED[@]}"; do
-  dir="${TARGETS[$name]:-}"
-  if [ -z "$dir" ]; then echo "unknown target: $name (kilo|claude|opencode)"; exit 1; fi
-  if [ -d "$(dirname "$dir")" ]; then
+  if ! info=$(target_info "$name"); then
+    echo "unknown target: $name (kilo|claude|opencode|pi|codex)"; exit 1
+  fi
+  IFS='|' read -r dir instr root <<< "$info"
+  if [ -d "$root" ]; then
     mkdir -p "$dir"
     rm -rf "$dir/$SRC"
     cp -r "$SRC" "$dir/$SRC"
-    ensure_instruction "${INSTRUCTIONS[$name]}"
+    ensure_instruction "$instr"
     installed+=("$name -> $dir/$SRC")
   else
-    echo "skip $name: $(dirname "$dir") not found (agent not installed)"
+    echo "skip $name: $root not found (agent not installed)"
   fi
 done
 

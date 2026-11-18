@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.6-blue.svg)](vibecode/SKILL.md)
-[![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode-green.svg)](#install)
+[![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
 
@@ -26,7 +26,9 @@ Understand before coding · simplicity ladder · TDD (behavior over coverage the
 ./install.sh --check  # installed version + instruction blocks per target (exit 1 if stale/missing)
 ```
 
-Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, and opencode — it auto-triggers on coding tasks, no per-conversation prompting. The installer also writes a two-line reminder into your agent's instruction file (`AGENTS.md` / `CLAUDE.md`) so the skill reliably loads in every session.
+Re-run after every update. Works with [Kilo](https://kilo.ai), Claude Code, opencode, [Codex CLI](https://developers.openai.com/codex), and [pi](https://pi.dev) — it auto-triggers on coding tasks, no per-conversation prompting. The installer also writes a two-line reminder into your agent's instruction file (`AGENTS.md` / `CLAUDE.md`) so the skill reliably loads in every session.
+
+Targets verified against agent docs: Kilo/claude/opencode use their own skill dirs; Codex reads user skills from the Agent Skills standard location `~/.agents/skills` and global instructions from `~/.codex/AGENTS.md`; pi reads `~/.pi/agent/skills` and `~/.pi/agent/AGENTS.md` (and also honors `~/.agents/skills/`).
 
 ## How it works
 
@@ -61,7 +63,8 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [ ] SkillOpt-Lite optimization pass, only if it holds the score at fewer tokens
-- [ ] AGENTS.md variant for Codex CLI and other non-skill agents
+- [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)
+- [ ] AGENTS.md variant for non-skill agents
 
 ## License
 

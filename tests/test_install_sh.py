@@ -12,7 +12,9 @@ from pathlib import Path
 REPO = Path(__file__).parent.parent
 INSTALL = REPO / "install.sh"
 
-AGENT_ROOTS = (".kilo", ".claude", ".config/opencode")
+AGENT_ROOTS = (".kilo", ".claude", ".config/opencode", ".pi/agent", ".codex")
+
+ALL_TARGETS = ("kilo", "claude", "opencode", "pi", "codex")
 
 REPO_VERSION = (
     (REPO / "vibecode" / "SKILL.md").read_text().split("version: ")[1].splitlines()[0]
@@ -44,10 +46,24 @@ def test_check_passes_after_fresh_install(tmp_path: Path):
     assert run_script(tmp_path).returncode == 0
     check = run_script(tmp_path, "--check")
     assert check.returncode == 0, check.stdout + check.stderr
-    for name in ("kilo", "claude", "opencode"):
+    for name in ALL_TARGETS:
         assert name in check.stdout
     assert "block" in check.stdout
     assert REPO_VERSION in check.stdout  # installed version matches repo version
+
+
+def test_codex_skills_land_in_agent_skills_standard_dir(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    assert (tmp_path / ".agents" / "skills" / "vibecode" / "SKILL.md").is_file()
+
+
+def test_pi_instruction_block_lands_in_pi_agent_agents_md(tmp_path: Path):
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path).returncode == 0
+    instr = tmp_path / ".pi" / "agent" / "AGENTS.md"
+    assert instr.is_file()
+    assert "vibecode skill >>>" in instr.read_text()
 
 
 def test_check_fails_when_skill_not_installed(tmp_path: Path):
@@ -77,7 +93,7 @@ def test_check_fails_when_instruction_block_missing(tmp_path: Path):
 def test_check_skips_agents_without_install_dir(tmp_path: Path):
     check = run_script(tmp_path, "--check")
     assert check.returncode == 0, check.stdout + check.stderr
-    for name in ("kilo", "claude", "opencode"):
+    for name in ALL_TARGETS:
         assert f"{name}: agent not installed - skipped" in check.stdout
 
 
