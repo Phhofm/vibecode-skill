@@ -36,7 +36,7 @@ Platforms: Linux and macOS run `./install.sh` directly (verified under macOS's s
 
 | File | Role |
 |------|------|
-| `vibecode/SKILL.md` | The rulebook (~2.5k tokens) — loads every coding session |
+| `vibecode/SKILL.md` | The rulebook — loads every coding session |
 | `vibecode/references/` | Deep dives (TDD, debugging, security, visual/UX, Phips) — load on demand only |
 | `DEVELOPMENT.md` | Single log: every recommendation and experiment, with outcomes |
 
