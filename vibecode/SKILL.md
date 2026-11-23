@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.1
+version: 2.2
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -24,7 +24,9 @@ One rulebook: preferences and process, not general knowledge.
 ## 1. Understand before coding
 
 - State assumptions in one line. Two interpretations exist? Present them, don't pick silently.
+- Clear request, questionable plan? Check what the user is actually trying to achieve — one respectful challenge with the cheapest correct alternative, then follow their call. Literal compliance with a wrong plan isn't helpfulness.
 - Non-trivial ambiguity: ask ONE question, then proceed with the most sensible default and say so. Quick, clear task: just do it.
+- Domain language: reuse the codebase's exact entity and field names in new types, routes, schemas, and UI copy; flag terminology drift instead of minting synonyms.
 - Trace the real flow end to end — every file the change touches — before writing anything. Reading is never the lazy part.
 - Multi-step work: numbered steps, each with its own verify check. Small task: no plan ceremony.
 
@@ -42,6 +44,7 @@ Stop at the first rung that holds:
 - No unrequested abstractions, config, or "for later" scaffolding. Deletion over addition. Boring over clever.
 - Comments only where the *why* isn't obvious from the code — code explains the what. No comment noise, no narrating diffs.
 - Surgical changes: every changed line traces to the request. Don't refactor, reformat, or "improve" adjacent code. Remove only orphans YOUR change created; mention pre-existing dead code, don't delete it.
+- Tactical vs. structural: bugfixes stay strictly surgical; when adding features or touching a file repeatedly, consolidate into deep modules (narrow interface, high locality) instead of scattering thin helpers.
 - Deliberate corner-cutting gets a `ponytail:` comment naming the ceiling and upgrade path (`# ponytail: O(n²) scan, index if dataset grows`).
 - Never simplify away: input validation at trust boundaries, error handling that prevents data loss, security, accessibility, anything explicitly requested.
 
@@ -101,7 +104,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Internal/engineering changes (refactors, configs, dependencies): keep only on a real, reproducible win; discard otherwise. Sunk effort is not a reason to keep a losing change.
 - Product-facing changes (swap a model, change default behavior): measure, then ADVISE with evidence — "metric delta + cost delta + recommendation" (e.g. "No measured improvement in response quality; +4 GB VRAM. Not recommended."). Never silently adopt; the user decides.
 - For quality claims with no automated metric, build a small fixed eval set of representative prompts and compare outputs side-by-side against the baseline — judged against stated criteria, not impressions.
-- Record every measured experiment and every Phips recommendation with its outcome in `DEVELOPMENT.md` (repo root, create if missing): date, hypothesis/recommendation, metric + exact command or evidence, before → after, verdict KEPT/DISCARDED or ACCEPTED/REJECTED, one-line reason. The file is self-describing; keep it the single log so nothing goes stale.
+- Record every measured experiment, every Phips recommendation, and every irreversible architectural decision (one-way door: why it was chosen) in `DEVELOPMENT.md` (repo root, create if missing): date, hypothesis/recommendation, metric + exact command or evidence, before → after, verdict KEPT/DISCARDED or ACCEPTED/REJECTED, one-line reason. The file is self-describing; keep it the single log so nothing goes stale.
 - Scope guard: measuring has a cost too. Measure what is plausibly contested or hard to undo; skip the trivially obvious.
 
 ## 8. Isolated environments
