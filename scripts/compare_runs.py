@@ -29,15 +29,18 @@ def mcnemar_exact(b, c):
 
 
 def compare(a, b):
-    if set(a) != set(b):
-        raise ValueError("different instance sets between runs")
-    only_b = sorted(i for i in a if not a[i] and b[i])
-    only_a = sorted(i for i in a if a[i] and not b[i])
+    common = [i for i in a if i in b]
+    if not common:
+        raise ValueError("no shared instances between runs")
+    only_b = sorted(i for i in common if not a[i] and b[i])
+    only_a = sorted(i for i in common if a[i] and not b[i])
     return {
-        "n": len(a),
-        "a_total": sum(a.values()),
-        "b_total": sum(b.values()),
-        "same": sum(1 for i in a if a[i] == b[i]),
+        "n": len(common),
+        "excluded_a": sorted(set(a) - set(b)),
+        "excluded_b": sorted(set(b) - set(a)),
+        "a_total": sum(a[i] for i in common),
+        "b_total": sum(b[i] for i in common),
+        "same": sum(1 for i in common if a[i] == b[i]),
         "only_b": only_b,
         "only_a": only_a,
         "p": mcnemar_exact(len(only_b), len(only_a)),
@@ -75,6 +78,10 @@ def main(argv=None):
     aa, ab = adherence(args.a), adherence(args.b)
 
     print(f"a: {c['a_total']}/{c['n']}   b: {c['b_total']}/{c['n']}   mcnemar p≈{c['p']:.3f}")
+    if c["excluded_a"]:
+        print(f"excluded (only in a): {', '.join(c['excluded_a'])}")
+    if c["excluded_b"]:
+        print(f"excluded (only in b): {', '.join(c['excluded_b'])}")
     print(f"behavior a: tests={aa['test_runner_calls']} diffs={aa['git_diff_inspections']} msgs={aa['messages']}")
     print(f"behavior b: tests={ab['test_runner_calls']} diffs={ab['git_diff_inspections']} msgs={ab['messages']}")
     for i in c["only_b"]:
