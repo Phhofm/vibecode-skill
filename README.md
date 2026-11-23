@@ -64,7 +64,15 @@ Two A/Bs on real SWE-bench Verified instances (fixed, seeded splits), identical 
 | `git diff` inspections | 20 | 60 (3×) |
 | Total agent messages | 1489 | 1524 (+2%) |
 
-Honest caveats: n=20 per arm is suggestive, not conclusive; counting methods differ between the two runs, so compare within a table, not across. The val run is the cleaner split and shows outcome parity at a 95% raw baseline (ceiling — almost nothing left to convert), while the verification-behavior delta replicated and grew (+46% test runs, 3× diff inspections, ~0 step overhead). Honest summary: the skill makes agents verify more at near-zero cost; outcome gains appear where the raw model has headroom (90% baseline), not at 95%. Discordant pairs split 1:1 (django-14534 skill-only, django-14376 none-only). Full log with every experiment: `DEVELOPMENT.md`. Reproduce: `scripts/run_eval.py` + `scripts/splits.json` (`scripts/run_smoke.sh` for the regression tier).
+**Hard set, 9 instances the raw model failed (2026-11-23, v2.2 skill, fresh stochastic control — both arms ran fresh):**
+
+| | raw-model retry | with vibecode |
+|---|---|---|
+| Resolved (official grading) | 3/9 | **5/9** (strict superset) |
+| `git diff` inspections | 8 | 25 |
+| Total agent messages | 881 | 674 |
+
+Honest caveats: n is small — suggestive, not conclusive; counting methods differ between runs (compare within a table, not across). Outcome direction is consistently non-negative: train +2, val 0 (95% ceiling — almost nothing left to convert), hard-9 +2 net over a fresh raw retry — but no single run reaches significance (p = 0.5 on the hard set; raw retries alone convert ~1/3 of their own failures, so fresh controls are mandatory). What replicates across every run is the behavior delta: more verification (test runs, diff inspections) at near-zero step overhead. The honest summary: the skill makes agents verify more and never loses ground on outcomes; outcome gains concentrate where the raw model has headroom. Chasing significance on the hard set would need ~40–50 pairs (~10 h of runs). Discordant pairs across runs: django-14534, django-13297, sympy-21596 skill-only; django-14376 none-only. Full log with every experiment: `DEVELOPMENT.md`. Reproduce: `scripts/run_eval.py` + `scripts/splits.json` (`scripts/run_smoke.sh` for the regression tier, `scripts/compare_runs.py` for the comparison tables).
 
 ## Provenance
 
