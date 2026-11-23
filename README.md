@@ -92,8 +92,8 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)
-- [ ] Smoke-5 regression tier (frozen stratified val ids) + val-20 both-arms release gate
-- [ ] SkillOpt-Lite optimization pass, only if it holds the score at fewer tokens
+- [x] Smoke-5 regression tier + hard-set protocol (calibration → frozen failures → A/B with fresh control) + val-20 both-arms gate — see Measured results
+- [ ] SkillOpt-Lite optimization pass (parked — runs only on explicit manual OK, only if it holds the score at fewer tokens)
 - [ ] AGENTS.md variant for non-skill agents
 
 ## License
