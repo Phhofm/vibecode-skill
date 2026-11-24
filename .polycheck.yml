@@ -1,5 +1,7 @@
 # polycheck configuration for this repo
 # mypy must run against the project venv, otherwise datasets/minisweagent imports
 # resolve to "import-not-found" noise (the analyzers' own env lacks them).
+# --ignore-missing-imports drops untyped third-party libs (datasets, minisweagent
+# ship no stubs) — our own code stays type-checked.
 extra_args:
-  mypy: ["--python-executable", ".venv/bin/python"]
+  mypy: ["--python-executable", ".venv/bin/python", "--ignore-missing-imports"]

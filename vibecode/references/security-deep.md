@@ -40,7 +40,7 @@ Load when: building web/API/cloud features, handling auth or user data, or revie
 
 ## Auth, sessions, JWT
 
-- Passwords: bcrypt/argon2 only. Constant-time comparison for tokens.
+- Passwords: bcrypt or argon2 only. Constant-time comparison for tokens.
 - JWT: pin the algorithm; explicitly reject `alg: none` and algorithm-confusion (asymmetric key accepted as HMAC secret).
 - Short-lived access tokens + rotation; revocation story exists before launch.
 - Rate-limit and lockout on login/reset/register endpoints.
