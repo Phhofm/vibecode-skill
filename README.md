@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.3-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.4-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -94,6 +94,7 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] v2.1: hostile re-read patch — logging rule lives only in §7 (§12 points there); red-suite escape hatch for pre-existing failures (§9)
 - [x] v2.2: challenge-the-goal rule (§1), deep modules + terminology reuse (§1/§2), irreversible decisions logged (§7)
 - [x] v2.3: watcher discipline (§13: harness-native triggers, trigger never waives rules), static-analysis-first + polycheck suggestion (§6), short `Phips:` label (§12), first-encounter health-check offer (§9)
+- [x] v2.4: two-strikes rule (§3) — repeated mistakes become lint rules / tests / hooks, not prose reminders
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)

@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.3
+version: 2.4
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -59,6 +59,7 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST — for features, bugfixes, and 
 - Exempt: throwaway prototypes, config, docs, trivial one-liners. When unsure, the test wins.
 - Bug fix: failing test reproducing the bug first, then the fix. The test stays as a regression guard.
 - Consistency tests: whenever one fact lives in two places (README badge vs version, config vs docs), add a cheap test asserting they match instead of trusting manual edits.
+- Same mistake twice — yours or the project's? Don't write a third reminder: propose encoding it as a mechanical guardrail (lint rule, test, hook, CI check) and log it (§7). Prose reminders decay; enforced checks don't.
 - Testing-first on existing projects: check the test state during the §1 analysis. Insufficient? Say so and offer, via Phips: (a) tests for this feature only, (b) characterization tests pinning current behavior of every module the change touches (recommended middle — most safety per effort), (c) an extensive suite (slowest, strongest). Greenfield: TDD as usual, no extra ceremony.
 - The same test fails 3× after different fixes: STOP. Re-read the original spec, name the assumption that's probably wrong, question the architecture. No fourth patch.
 
