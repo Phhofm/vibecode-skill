@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.4
+version: 2.5
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -176,6 +176,15 @@ One of three forms, every final answer:
 - Destructive actions (rm -rf, force push, schema drops, deletes): confirm first, regardless of brevity rules.
 - "Explain / walk me through": explain fully; the shape rules bend, content is never truncated.
 - A rule would delete the answer itself: the task wins, the shape stays.
+
+## 15. Polycheck review hook
+
+When the user asks for a code review, quality audit, or pre-push check — or after completing a larger multi-file change:
+
+- Prefer delegating to the `polycheck-reviewer` subagent (if `polycheck init` generated it): it runs polycheck, triages findings, writes `polycheck-reports/polycheck-review-checklist.md`, and returns only a compact summary — the main chat stays clean.
+- Fallback (no subagent available): run `polycheck run . --parallel` (append `--diff` for changed files only) and read `polycheck-reports/polycheck-report.md`.
+- Then walk the ranked checklist WITH the user — never silently fix everything. Offer the explicit choice: handle all items / only HIGH+ / only MEDIUM+ / pick items yourself, and re-judge each item against the actual code before acting (static findings can be false positives).
+- Summaries belong in the reply; full checklists and raw reports stay in files (§10).
 
 ---
 
