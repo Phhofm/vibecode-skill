@@ -38,6 +38,8 @@ MARK_END="# <<< vibecode skill <<<"
 
 B1="For every coding task (feature, bugfix, refactor, review, debugging, design): first load and follow the **vibecode** skill — its SKILL.md is the operating rulebook."
 B2="On overlap with other instruction files, vibecode's precedence applies (security > correctness > simplicity > brevity). The user in chat always wins."
+# the backticks are markdown, intentionally inert in single quotes
+# shellcheck disable=SC2016
 B3='Existing repo? Read its progress/decision log (e.g. `DEVELOPMENT.md`) before planning — current state and open tasks live there, not in old chats. No log yet? Create one before starting.'
 
 write_block() {
@@ -108,7 +110,7 @@ for name in "${SELECTED[@]}"; do
   IFS='|' read -r dir instr root <<< "$info"
   if [ -d "$root" ]; then
     mkdir -p "$dir"
-    rm -rf "$dir/$SRC"
+    rm -rf "${dir:?}/$SRC"
     cp -r "$SRC" "$dir/$SRC"
     ensure_instruction "$instr"
     installed+=("$name -> $dir/$SRC")

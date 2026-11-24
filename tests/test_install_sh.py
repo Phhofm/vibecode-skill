@@ -39,10 +39,6 @@ def make_agent_dirs(home: Path) -> None:
         (home / root).mkdir(parents=True)
 
 
-def install_block_marker(instruction: Path) -> str:
-    return instruction.read_text().splitlines()[1]
-
-
 def test_check_passes_after_fresh_install(tmp_path: Path):
     make_agent_dirs(tmp_path)
     assert run_script(tmp_path).returncode == 0
@@ -135,10 +131,14 @@ def test_friendly_error_when_required_tool_missing(tmp_path: Path):
     bin_dir.mkdir()
     make_agent_dirs(tmp_path)
     for tool in ("grep", "cp", "rm", "mkdir", "dirname"):
-        (bin_dir / tool).symlink_to(shutil.which(tool))
+        resolved = shutil.which(tool)
+        assert resolved is not None, f"{tool} missing from PATH"
+        (bin_dir / tool).symlink_to(resolved)
     env = {"HOME": str(tmp_path), "PATH": str(bin_dir)}
+    bash = shutil.which("bash")
+    assert bash is not None
     result = subprocess.run(
-        [shutil.which("bash"), str(INSTALL)], env=env, capture_output=True, text=True, timeout=30
+        [bash, str(INSTALL)], env=env, capture_output=True, text=True, timeout=30
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "missing required tool" in result.stdout

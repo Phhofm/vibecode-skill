@@ -159,7 +159,7 @@ def main(argv=None):
         pass
 
     preds = json.loads((out / "rollout" / "preds.json").read_text())
-    report = _grade(preds, out, ids)
+    report = _grade(out)
     rows = results_from(preds, report, dataset)
     (out / "results.jsonl").write_text(
         "".join(json.dumps(r) + "\n" for r in rows)
@@ -173,18 +173,19 @@ def main(argv=None):
 
 def _base_system_template():
     import minisweagent.config  # noqa: F401  (package must be importable)
+    # nosemgrep: python37-compatibility-importlib2 — this repo targets Python 3.12+
     from importlib.resources import files
 
     text = files("minisweagent.config.benchmarks").joinpath("swebench.yaml").read_text()
     # extract agent.system_template block (first yaml value after the key)
     lines = text.splitlines()
-    start = next(i for i, l in enumerate(lines) if l.strip() == "system_template: |")
+    start = next(i for i, line in enumerate(lines) if line.strip() == "system_template: |")
     indent = len(lines[start]) - len(lines[start].lstrip()) + 2
     out = []
-    for l in lines[start + 1 :]:
-        if l.strip() and (len(l) - len(l.lstrip())) < indent and not l.startswith(" " * indent):
+    for line in lines[start + 1 :]:
+        if line.strip() and (len(line) - len(line.lstrip())) < indent and not line.startswith(" " * indent):
             break
-        out.append(l[indent:] if len(l) >= indent else "")
+        out.append(line[indent:] if len(line) >= indent else "")
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -196,9 +197,8 @@ def _to_yaml(obj):
         raise SystemExit("pyyaml missing: .venv/bin/pip install pyyaml")
 
 
-def _grade(preds, out, ids):
+def _grade(out):
     preds_path = out / "rollout" / "preds.json"
-    log_dir = out / "grading"
     subprocess.run(
         [
             ".venv/bin/python", "-m", "swebench.harness.run_evaluation",

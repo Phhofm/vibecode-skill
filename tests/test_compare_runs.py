@@ -9,16 +9,17 @@ import pytest
 spec = importlib.util.spec_from_file_location(
     "compare_runs", Path(__file__).parent.parent / "scripts" / "compare_runs.py"
 )
+assert spec is not None and spec.loader is not None
 compare_runs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(compare_runs)
 
 
 def test_mcnemar_exact_zero_discordant_is_one():
-    assert compare_runs.mcnemar_exact(0, 0) == 1.0
+    assert compare_runs.mcnemar_exact(0, 0) == pytest.approx(1.0)
 
 
 def test_mcnemar_exact_one_one_clips_to_one():
-    assert compare_runs.mcnemar_exact(1, 1) == 1.0
+    assert compare_runs.mcnemar_exact(1, 1) == pytest.approx(1.0)
 
 
 def test_mcnemar_exact_four_zero_is_eighth():

@@ -28,12 +28,17 @@ def mcnemar_exact(b, c):
     return min(1.0, 2 * tail / 2**n)
 
 
+def _discordants(a, b, common):
+    only_b = sorted(i for i in common if not a[i] and b[i])
+    only_a = sorted(i for i in common if a[i] and not b[i])
+    return only_b, only_a
+
+
 def compare(a, b):
     common = [i for i in a if i in b]
     if not common:
         raise ValueError("no shared instances between runs")
-    only_b = sorted(i for i in common if not a[i] and b[i])
-    only_a = sorted(i for i in common if a[i] and not b[i])
+    only_b, only_a = _discordants(a, b, common)
     return {
         "n": len(common),
         "excluded_a": sorted(set(a) - set(b)),
