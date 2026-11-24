@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.2-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.3-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -74,6 +74,10 @@ Two A/Bs on real SWE-bench Verified instances (fixed, seeded splits), identical 
 
 Honest caveats: n is small — suggestive, not conclusive; counting methods differ between runs (compare within a table, not across). Outcome direction is consistently non-negative: train +2, val 0 (95% ceiling — almost nothing left to convert), hard-9 +2 net over a fresh raw retry — but no single run reaches significance (p = 0.5 on the hard set; raw retries alone convert ~1/3 of their own failures, so fresh controls are mandatory). What replicates across every run is the behavior delta: more verification (test runs, diff inspections) at near-zero step overhead. The honest summary: the skill makes agents verify more and never loses ground on outcomes; outcome gains concentrate where the raw model has headroom. Chasing significance on the hard set would need ~40–50 pairs (~10 h of runs). Discordant pairs across runs: django-14534, django-13297, sympy-21596 skill-only; django-14376 none-only. Full log with every experiment: `DEVELOPMENT.md`. Reproduce: `scripts/run_eval.py` + `scripts/splits.json` (`scripts/run_smoke.sh` for the regression tier, `scripts/compare_runs.py` for the comparison tables).
 
+## Pairs with
+
+[**polycheck**](https://github.com/Phhofm/polycheck) — same author's static-analysis orchestrator (ruff, mypy, eslint, tsc, gitleaks, SonarQube via sonarless → one structured report the LLM triages instead of re-reading source). The skill suggests it when a broad analysis pass makes sense (audit, health check, pre-refactor); decline is always fine. Both tools are MIT and work standalone — polycheck does the cheap exhaustive pass, vibecode keeps the LLM disciplined.
+
 ## Provenance
 
 Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers (TDD, debugging, verification), i-have-adhd, context-mode, VibeSec — plus my own field-tested rules (visual/UX verification, isolated environments, docs discipline, long-running-job resilience, the Phips companion, the harness-capability ladder). Standalone by design: nothing else required.
@@ -89,6 +93,7 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] v2.0: fresh sessions read the project log first (§9 rule + installer block line; blocks self-update on re-install)
 - [x] v2.1: hostile re-read patch — logging rule lives only in §7 (§12 points there); red-suite escape hatch for pre-existing failures (§9)
 - [x] v2.2: challenge-the-goal rule (§1), deep modules + terminology reuse (§1/§2), irreversible decisions logged (§7)
+- [x] v2.3: watcher discipline (§13: harness-native triggers, trigger never waives rules), static-analysis-first + polycheck suggestion (§6), short `Phips:` label (§12), first-encounter health-check offer (§9)
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)
