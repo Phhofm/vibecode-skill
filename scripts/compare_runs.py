@@ -72,27 +72,58 @@ def adherence(run_dir):
     }
 
 
+METRIC_KEYS = ("verbosity", "erosion", "cog_erosion")
+
+
+def polycheck_metrics(run_dir):
+    report = Path(run_dir) / "polycheck-reports" / "polycheck-report.json"
+    if not report.exists():
+        return None
+    data = json.loads(report.read_text())
+    return data.get("metrics", {}).get("scb-check")
+
+
+def _fmt_metrics(m):
+    return " ".join(f"{k}={m.get(k, '?')}" for k in METRIC_KEYS)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--a", required=True, help="first run dir (baseline)")
     ap.add_argument("--b", required=True, help="second run dir (candidate)")
     args = ap.parse_args(argv)
 
-    ra, rb = load_results(args.a), load_results(args.b)
-    c = compare(ra, rb)
-    aa, ab = adherence(args.a), adherence(args.b)
+    has_results = (
+        (Path(args.a) / "results.jsonl").exists()
+        and (Path(args.b) / "results.jsonl").exists()
+    )
+    if has_results:
+        ra, rb = load_results(args.a), load_results(args.b)
+        c = compare(ra, rb)
+        print(f"a: {c['a_total']}/{c['n']}   b: {c['b_total']}/{c['n']}   mcnemar p≈{c['p']:.3f}")
+        aa, ab = adherence(args.a), adherence(args.b)
+        print(f"behavior a: tests={aa['test_runner_calls']} diffs={aa['git_diff_inspections']} msgs={aa['messages']}")
+        print(f"behavior b: tests={ab['test_runner_calls']} diffs={ab['git_diff_inspections']} msgs={ab['messages']}")
+        if c["excluded_a"]:
+            print(f"excluded (only in a): {', '.join(c['excluded_a'])}")
+        if c["excluded_b"]:
+            print(f"excluded (only in b): {', '.join(c['excluded_b'])}")
+        for i in c["only_b"]:
+            print(f"only b solves: {i}")
+        for i in c["only_a"]:
+            print(f"only a solves: {i}")
+    else:
+        print("metrics-only comparison (no results.jsonl):")
 
-    print(f"a: {c['a_total']}/{c['n']}   b: {c['b_total']}/{c['n']}   mcnemar p≈{c['p']:.3f}")
-    if c["excluded_a"]:
-        print(f"excluded (only in a): {', '.join(c['excluded_a'])}")
-    if c["excluded_b"]:
-        print(f"excluded (only in b): {', '.join(c['excluded_b'])}")
-    print(f"behavior a: tests={aa['test_runner_calls']} diffs={aa['git_diff_inspections']} msgs={aa['messages']}")
-    print(f"behavior b: tests={ab['test_runner_calls']} diffs={ab['git_diff_inspections']} msgs={ab['messages']}")
-    for i in c["only_b"]:
-        print(f"only b solves: {i}")
-    for i in c["only_a"]:
-        print(f"only a solves: {i}")
+    ma, mb = polycheck_metrics(args.a), polycheck_metrics(args.b)
+    if ma is not None or mb is not None:
+        print(f"metrics a: {_fmt_metrics(ma or {})}")
+        print(f"metrics b: {_fmt_metrics(mb or {})}")
+        for k in METRIC_KEYS:
+            if ma is not None and mb is not None and k in ma and k in mb:
+                print(f"delta {k}: {ma[k]} -> {mb[k]} ({mb[k] - ma[k]:+.2f})")
+    if not has_results and ma is None and mb is None:
+        raise SystemExit("no results.jsonl and no polycheck metrics in the given dirs")
     return 0
 
 

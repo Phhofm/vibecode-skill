@@ -71,3 +71,47 @@ def test_adherence_handles_empty_run_dir(tmp_path):
         "git_diff_inspections": 0,
         "messages": 0,
     }
+
+
+# --- polycheck metrics -----------------------------------------------------
+
+
+def test_polycheck_metrics_reads_scb_block(tmp_path: Path):
+    reports = tmp_path / "polycheck-reports"
+    reports.mkdir()
+    (reports / "polycheck-report.json").write_text(json.dumps(
+        {"metrics": {"scb-check": {"verbosity": 1.0, "erosion": 0.0, "cog_erosion": 1.0}}}
+    ))
+    m = compare_runs.polycheck_metrics(tmp_path)
+    assert m == {"verbosity": 1.0, "erosion": 0.0, "cog_erosion": 1.0}
+
+
+def test_polycheck_metrics_missing_report_returns_none(tmp_path: Path):
+    assert compare_runs.polycheck_metrics(tmp_path) is None
+
+
+def test_main_outcome_mode_prints_behavior_lines(tmp_path: Path, capsys):
+    a, b = tmp_path / "a", tmp_path / "b"
+    for d in (a, b):
+        d.mkdir()
+        (d / "results.jsonl").write_text('{"id": "x", "success": true}\n')
+    rc = compare_runs.main(["--a", str(a), "--b", str(b)])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "mcnemar" in out
+    assert "behavior a:" in out and "behavior b:" in out
+
+
+def test_main_metrics_only_comparison(tmp_path: Path, capsys):
+    for name, verb in (("a", 0.0), ("b", 1.0)):
+        d = tmp_path / name
+        reports = d / "polycheck-reports"
+        reports.mkdir(parents=True)
+        (reports / "polycheck-report.json").write_text(json.dumps(
+            {"metrics": {"scb-check": {"verbosity": verb, "erosion": 0.0, "cog_erosion": verb}}}
+        ))
+    rc = compare_runs.main(["--a", str(tmp_path / "a"), "--b", str(tmp_path / "b")])
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "verbosity=0.0" in out and "verbosity=1.0" in out
+    assert "delta verbosity" in out
