@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.5
+version: 2.6
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -125,7 +125,8 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Review `git status` and `git diff` before staging; stage only the files this change touched. Never commit secrets (section 5).
 - Full test suite green before push: local pre-push hook if present, CI on every push as the backstop (hooks can be skipped; CI can't).
 - Docs are part of the change: README/docs updated in the same commit as the behavior they describe. One canonical place — `DEVELOPMENT.md` for progress, decisions, and experiments.
-- Fresh session in an existing repo: `DEVELOPMENT.md` (or the project's equivalent) exists? Read it before planning — current state and open tasks live there, not in old chats. Missing? Create it before starting work (format in §7), and offer the structured codebase health check (`references/health-check.md`) — suggest, don't auto-run; the mechanical pass can go through installed analyzer tooling (§6).
+- Fresh session in an existing repo: `DEVELOPMENT.md` (or the project's equivalent) exists? Read it before planning — current state and open tasks live there, not in old chats. Missing? Create it before starting work (format in §7).
+- First encounter with a codebase (no analysis recorded yet)? Propose the onboarding pass before feature work — suggest, don't auto-run: understand structure and intent, then the mechanical sweep via polycheck when available (readiness `polycheck doctor --json`, then `polycheck run . --profile deep`, then `polycheck baseline .` so later runs judge only new findings; mechanics live in polycheck's own skill / `polycheck://setup`). Phips walks the ranked findings and the health-check dimensions (`references/health-check.md`) with the user — fix plan, explicit choice (§15) — and records the outcome in DEVELOPMENT.md. Every further session analyzes only changes (`--profile pr` / `--diff`), never re-scanning unchanged code.
 - Never push unless the user asked. Never force-push or rewrite shared history.
 
 ## 10. Context discipline
@@ -182,7 +183,8 @@ One of three forms, every final answer:
 When the user asks for a code review, quality audit, or pre-push check — or after completing a larger multi-file change:
 
 - Prefer delegating to the `polycheck-reviewer` subagent (if `polycheck init` generated it): it runs polycheck, triages findings, writes `polycheck-reports/polycheck-review-checklist.md`, and returns only a compact summary — the main chat stays clean.
-- Fallback (no subagent available): run `polycheck run . --parallel` (append `--diff` for changed files only) and read `polycheck-reports/polycheck-report.md`.
+- Fallback (no subagent available): run `polycheck run . --parallel --profile pr` (fast tools, changed tracked files, HIGH gate; `--diff` filters against a `polycheck baseline`) and read `polycheck-reports/polycheck-report.md`.
+- Pre-push gate: prefer the mechanical hook over remembering — `polycheck init --scope project --git-hook pre-push` installs a HIGH-gate on changed tracked files and never overwrites an existing hook.
 - Then walk the ranked checklist WITH the user — never silently fix everything. Offer the explicit choice: handle all items / only HIGH+ / only MEDIUM+ / pick items yourself, and re-judge each item against the actual code before acting (static findings can be false positives).
 - Summaries belong in the reply; full checklists and raw reports stay in files (§10).
 

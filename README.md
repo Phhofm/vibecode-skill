@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.5-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.6-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -76,7 +76,7 @@ Honest caveats: n is small — suggestive, not conclusive; counting methods diff
 
 ## Pairs with
 
-[**polycheck**](https://github.com/Phhofm/polycheck) — same author's static-analysis orchestrator (ruff, mypy, eslint, tsc, gitleaks, SonarQube via sonarless → one structured report the LLM triages instead of re-reading source). The skill suggests it when a broad analysis pass makes sense (audit, health check, pre-refactor); decline is always fine. Both tools are MIT and work standalone — polycheck does the cheap exhaustive pass, vibecode keeps the LLM disciplined.
+[**polycheck**](https://github.com/Phhofm/polycheck) — same author's static-analysis orchestrator (19 analyzers: ruff, mypy, eslint, tsc, gitleaks, scb-check AI-slop metrics, SonarQube via sonarless → one structured report the LLM triages instead of re-reading source). The skill wires the loop: `--profile deep` once per codebase (onboarding), `--profile pr` on every change afterwards, `polycheck baseline` so later runs judge only new findings, and the pre-push hook as the mechanical gate. Decline is always fine. Both tools are MIT and work standalone — polycheck does the cheap exhaustive pass, vibecode keeps the LLM disciplined.
 
 ## Provenance
 
@@ -96,6 +96,7 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] v2.3: watcher discipline (§13: harness-native triggers, trigger never waives rules), static-analysis-first + polycheck suggestion (§6), short `Phips:` label (§12), first-encounter health-check offer (§9)
 - [x] v2.4: two-strikes rule (§3) — repeated mistakes become lint rules / tests / hooks, not prose reminders
 - [x] v2.5: polycheck review hook (§15) — reviewer-subagent delegation, ranked checklist walk with explicit user choice
+- [x] v2.6: onboarding analysis loop (§9/§15) — `--profile deep` once per codebase, `--profile pr` on changes afterwards, baseline + pre-push hook as mechanical gate
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)
