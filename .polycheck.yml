@@ -5,3 +5,9 @@
 # ship no stubs) — our own code stays type-checked.
 extra_args:
   mypy: ["--python-executable", ".venv/bin/python", "--ignore-missing-imports"]
+
+# Durable triage verdicts (polycheck 0.3.x suppress:):
+suppress:
+  # mitigated, not a false positive: scheme allowlist (http/https) gates the
+  # dynamic URL before urlopen — review sweep 2026-11-24, log entry in DEVELOPMENT.md
+  - dynamic-urllib-use-detected@scripts/health_gate.py
