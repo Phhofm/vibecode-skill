@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.7
+version: 2.8
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -127,6 +127,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Docs are part of the change: README/docs updated in the same commit as the behavior they describe. One canonical place — `DEVELOPMENT.md` for progress, decisions, and experiments.
 - Fresh session in an existing repo: `DEVELOPMENT.md` (or the project's equivalent) exists? Read it before planning — current state and open tasks live there, not in old chats. Missing? Create it before starting work (format in §7).
 - First encounter with a codebase (no analysis recorded yet)? Propose the onboarding pass before feature work — suggest, don't auto-run: understand structure and intent, then the mechanical sweep via polycheck when available (readiness `polycheck doctor --json`, then `polycheck run . --profile deep`, then `polycheck baseline .` so later runs judge only new findings; mechanics via `polycheck://setup` / `--help` — polycheck's own skill file is optional). Phips walks the ranked findings and the health-check dimensions (`references/health-check.md`) with the user — fix plan, explicit choice (§15) — and records the outcome in DEVELOPMENT.md. Every further session analyzes only changes (`--profile pr` / `--diff`), never re-scanning unchanged code.
+- Deep-pass readiness is tiered by invasiveness, asked once at the moment of need (`polycheck doctor --json` decides): polycheck missing → pipx+init suggestion; Docker present, sonarless missing → show the manual sonarless install command (remote install scripts are shown, never piped — the human runs them, even on a yes); Docker absent → one explicit ask trading SonarQube's 30+ languages against running without it — Docker is a system-level install (sudo, OS-specific) and never auto-installed. sonarless manages its own container lifecycle (`sonarless docker-clean` to remove).
 - Never push unless the user asked. Never force-push or rewrite shared history.
 
 ## 10. Context discipline

@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.7-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.8-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -98,6 +98,7 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] v2.5: polycheck review hook (§15) — reviewer-subagent delegation, ranked checklist walk with explicit user choice
 - [x] v2.6: onboarding analysis loop (§9/§15) — `--profile deep` once per codebase, `--profile pr` on changes afterwards, baseline + pre-push hook as mechanical gate
 - [x] v2.7: runtime polycheck self-discovery (§6/§9) — `doctor --json` + `polycheck://setup`, no separate skill install required; accept-path installs via polycheck's own guided workflow
+- [x] v2.8: tiered readiness asks (§9) — one combined question at the moment of need; Docker is never auto-installed, remote install scripts are shown and never piped
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)
