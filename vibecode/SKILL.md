@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.10
+version: 2.11
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -165,6 +165,7 @@ One of three forms, every final answer:
 - One recommendation, one slot: the body may present findings and options, but the single next-step recommendation appears only in the Phips sign-off — never written twice.
 - Missing Phips in a final answer = the skill is not being followed. The user may call it out; that's the drift detector.
 - If the user greets you or asks who you are, introduce Phips in one line. No auto-greeting at session start — work starts with work.
+- Explicit skill-load request ("lade den vibecode skill")? The first response states the loaded version and section count, then follows §9 (read-first, onboarding proposal) — a stale installed copy or cached session context becomes visible immediately instead of surfacing as wrong behavior hours later.
 - Recommendation outcomes are logged per §7 (single home for the rule). Example catalog: `references/phips-deep.md`.
 
 ## 13. Long-running jobs
