@@ -9,6 +9,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 spec = importlib.util.spec_from_file_location(
     "run_eval", Path(__file__).parent.parent / "scripts" / "run_eval.py"
 )
@@ -155,6 +157,31 @@ def test_select_skill_text_none_arm_has_no_skill():
     assert run_eval.select_skill_text("none", None) == ""
     cand = "/nonexistent/candidate.md"
     assert run_eval.select_skill_text("none", cand) == ""
+
+
+# --- resolve_ids -----------------------------------------------------------
+
+
+def test_resolve_ids_split_pool_without_n_returns_full_pool():
+    splits = run_eval.load_splits(None)
+    ids = run_eval.resolve_ids("split:val", None)
+    assert ids == splits["val"]
+
+
+def test_resolve_ids_split_pool_with_n_slices_from_front():
+    splits = run_eval.load_splits(None)
+    ids = run_eval.resolve_ids("split:val:5", None)
+    assert ids == splits["val"][:5]
+
+
+def test_resolve_ids_comma_list_passes_through():
+    ids = run_eval.resolve_ids("a__a-1,b__b-2", [])
+    assert ids == ["a__a-1", "b__b-2"]
+
+
+def test_resolve_ids_unknown_pool_raises():
+    with pytest.raises(KeyError):
+        run_eval.resolve_ids("split:doesnotexist", None)
 
 
 # --- _grade ----------------------------------------------------------------

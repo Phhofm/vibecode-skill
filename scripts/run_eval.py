@@ -103,6 +103,16 @@ def select_skill_text(arm, skill_file):
     return SKILL_PATH.read_text()
 
 
+def resolve_ids(ids_from, all_ids=None):
+    """--ids-from grammar: "split:TRAIN|VAL|TEST[:n]" or comma-separated ids."""
+    if ids_from.startswith("split:"):
+        parts = ids_from.split(":")
+        pool, n = parts[1], int(parts[2]) if len(parts) > 2 else None
+        ids = load_splits(all_ids)[pool]
+        return ids[:n] if n else ids
+    return ids_from.split(",")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--arm", choices=["skill", "none"], required=True)
@@ -123,14 +133,7 @@ def main(argv=None):
     all_ids = list(ds["instance_id"])
     dataset = {r["instance_id"]: r for r in ds}
 
-    if args.ids_from.startswith("split:"):
-        parts = args.ids_from.split(":")
-        pool, n = parts[1], int(parts[2]) if len(parts) > 2 else None
-        ids = load_splits(all_ids)[pool]
-        if n:
-            ids = ids[:n]
-    else:
-        ids = args.ids_from.split(",")
+    ids = resolve_ids(args.ids_from, all_ids)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
