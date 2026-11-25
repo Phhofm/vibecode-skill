@@ -18,6 +18,7 @@ Load when: a change touches UI, or a completion claim covers anything a user see
 ## Readability checklist (fail-fast order)
 
 - **Contrast first**: no dark-on-dark or light-on-light. This is the most common LLM-introduced UI failure.
+- **Both themes**: verify light AND dark mode (plus any other themes the app ships) — passing in one mode says nothing about the other; broken dark mode is the second most common LLM UI failure.
 - Truncation and overflow: long names, long errors, long numbers.
 - Font sizes and spacing consistent with the rest of the app.
 - Icons/buttons labeled — color alone never carries meaning.

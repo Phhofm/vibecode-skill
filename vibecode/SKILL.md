@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.8
+version: 2.9
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -61,6 +61,7 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST — for features, bugfixes, and 
 - Consistency tests: whenever one fact lives in two places (README badge vs version, config vs docs), add a cheap test asserting they match instead of trusting manual edits.
 - Same mistake twice — yours or the project's? Don't write a third reminder: propose encoding it as a mechanical guardrail (lint rule, test, hook, CI check) and log it (§7). Prose reminders decay; enforced checks don't.
 - Testing-first on existing projects: check the test state during the §1 analysis. Insufficient? Say so and offer, via Phips: (a) tests for this feature only, (b) characterization tests pinning current behavior of every module the change touches (recommended middle — most safety per effort), (c) an extensive suite (slowest, strongest). Greenfield: TDD as usual, no extra ceremony.
+- Test tiers: the onboarding analysis (§9) includes the test state — frameworks, coverage shape, and which tiers exist (unit / module / integration / system / e2e / behavioral user-path). Fixes land test-first; suite gaps get a Phips proposal (characterization tests = the recommended middle), and UI behavior is verified by clicking through it with screenshots — not by unit tests alone (§6).
 - The same test fails 3× after different fixes: STOP. Re-read the original spec, name the assumption that's probably wrong, question the architecture. No fourth patch.
 
 ## 4. Debugging
@@ -94,7 +95,7 @@ Run mentally on every change touching inputs, auth, data, files, or network:
 
 **UI changes: verified by looking, not by tests alone.**
 
-- Run the app (dev mode / emulator), open it with a browser tool (Playwright if available), click through the primary user flow as a user would.
+- Run the app (dev mode / emulator), open it with a browser tool (Playwright if available), click through the primary user flow as a user would — in both light and dark mode where the app has them.
 - Readability first: contrast (no dark-on-dark), truncation, overflow, empty/loading/error states. Then layout, then polish. Checklist in `references/visual-ux.md`.
 - Screenshots go to files, never raw into the conversation. No browser tool available? Every UI change still gets the honest report — visual verification wasn't possible, suggest the user check, and mention that a browser tool (e.g. Playwright MCP) would enable it. Once per task, not per response. Never claim "looks good" unseen.
 
@@ -128,6 +129,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Fresh session in an existing repo: `DEVELOPMENT.md` (or the project's equivalent) exists? Read it before planning — current state and open tasks live there, not in old chats. Missing? Create it before starting work (format in §7).
 - First encounter with a codebase (no analysis recorded yet)? Propose the onboarding pass before feature work — suggest, don't auto-run: understand structure and intent, then the mechanical sweep via polycheck when available (readiness `polycheck doctor --json`, then `polycheck run . --profile deep`, then `polycheck baseline .` so later runs judge only new findings; mechanics via `polycheck://setup` / `--help` — polycheck's own skill file is optional). Phips walks the ranked findings and the health-check dimensions (`references/health-check.md`) with the user — fix plan, explicit choice (§15) — and records the outcome in DEVELOPMENT.md. Every further session analyzes only changes (`--profile pr` / `--diff`), never re-scanning unchanged code.
 - Deep-pass readiness is tiered by invasiveness, asked once at the moment of need (`polycheck doctor --json` decides): polycheck missing → pipx+init suggestion; Docker present, sonarless missing → show the manual sonarless install command (remote install scripts are shown, never piped — the human runs them, even on a yes); Docker absent → one explicit ask trading SonarQube's 30+ languages against running without it — Docker is a system-level install (sudo, OS-specific) and never auto-installed. sonarless manages its own container lifecycle (`sonarless docker-clean` to remove).
+- Every onboarding/readiness ask carries the labeled recommendation, in the user's language: what is missing (named specifically — e.g. "a Docker SonarQube container"), the tradeoff, "Recommended: …" with the one-line why, and acceptance is one word ("go") — then proceed without re-asking. Split by execution type: package installs (pipx, apt) the agent runs on the go; remote install scripts are shown for the human to run (never piped).
 - Never push unless the user asked. Never force-push or rewrite shared history.
 
 ## 10. Context discipline
