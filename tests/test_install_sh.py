@@ -143,3 +143,36 @@ def test_friendly_error_when_required_tool_missing(tmp_path: Path):
     assert result.returncode == 1, result.stdout + result.stderr
     assert "missing required tool" in result.stdout
     assert "WSL or Git Bash" in result.stdout
+
+
+# --- version stamp (v2.14) ------------------------------------------------------
+
+
+def test_instruction_block_carries_version_stamp(tmp_path: Path):
+    """The block version line is the mechanical staleness detector: a
+    session-start snapshot of the skill cannot announce its own age, but
+    the block (refreshed by every ./install.sh run) can — a mismatch
+    between the block's version and a loaded skill copy's self-report
+    makes the stale copy visible in the same session."""
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path, "kilo").returncode == 0
+    agents_md = (tmp_path / ".kilo" / "AGENTS.md").read_text()
+    assert f"vibecode skill: v{REPO_VERSION}" in agents_md
+
+
+def test_check_fails_when_block_version_is_stale(tmp_path: Path):
+    import re
+
+    make_agent_dirs(tmp_path)
+    assert run_script(tmp_path, "kilo").returncode == 0
+    agents_md_path = tmp_path / ".kilo" / "AGENTS.md"
+    text = agents_md_path.read_text()
+    # Simulate an older installer's block: rewrite the version line.
+    stale = re.sub(r"vibecode skill: v[\d.]+", "vibecode skill: v0.1.0", text)
+    agents_md_path.write_text(stale)
+
+    check = run_script(tmp_path, "--check", "kilo")
+
+    assert check.returncode == 1, check.stdout + check.stderr
+    assert "block" in (check.stdout + check.stderr).lower()
+    assert "stale" in (check.stdout + check.stderr).lower()

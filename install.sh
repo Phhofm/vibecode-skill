@@ -36,6 +36,7 @@ target_info() {
 MARK_START="# >>> vibecode skill >>>"
 MARK_END="# <<< vibecode skill <<<"
 
+B0="vibecode skill: v$VERSION (this line updates on every ./install.sh run — if a loaded skill copy reports a different version, it is a stale session snapshot: read the skills-dir SKILL.md directly to reconcile)"
 B1="For every coding task (feature, bugfix, refactor, review, debugging, design): first load and follow the **vibecode** skill — its SKILL.md is the operating rulebook."
 B2="On overlap with other instruction files, vibecode's precedence applies (security > correctness > simplicity > brevity). The user in chat always wins."
 # the backticks are markdown, intentionally inert in single quotes
@@ -44,6 +45,7 @@ B3='Existing repo? Read its progress/decision log (e.g. `DEVELOPMENT.md`) before
 
 write_block() {
   printf '%s\n' "$MARK_START"
+  printf '%s\n' "$B0"
   printf '%s\n' "$B1"
   printf '%s\n' "$B2"
   printf '%s\n' "$B3"
@@ -57,8 +59,8 @@ ensure_instruction() {
     # refresh: replace the installer-owned block between the markers with the
     # current content, so block edits reach already-installed agents
     tmp="$file.tmp.$$"
-    awk -v s="$MARK_START" -v e="$MARK_END" -v b1="$B1" -v b2="$B2" -v b3="$B3" '
-      $0 == s { print s; print b1; print b2; print b3; print e; skip = 1; next }
+    awk -v s="$MARK_START" -v e="$MARK_END" -v b0="$B0" -v b1="$B1" -v b2="$B2" -v b3="$B3" '
+      $0 == s { print s; print b0; print b1; print b2; print b3; print e; skip = 1; next }
       skip && $0 == e { skip = 0; next }
       skip { next }
       { print }
@@ -83,6 +85,9 @@ check() {
       echo "  $name: skill missing ($dir/$SRC)"; fail=1
     elif [ "$iv" != "$VERSION" ]; then
       echo "  $name: stale (installed ${iv:-none}, repo v$VERSION) - re-run ./install.sh"; fail=1
+    elif [ -f "$instr" ] && grep -qF "$MARK_START" "$instr" \
+         && ! grep -qF "vibecode skill: v$VERSION" "$instr"; then
+      echo "  $name: block version stale (block says another version than repo v$VERSION) - re-run ./install.sh"; fail=1
     elif ! grep -qF "$MARK_START" "$instr" 2>/dev/null; then
       echo "  $name: v$VERSION, instruction block missing ($instr) - re-run ./install.sh"; fail=1
     else
