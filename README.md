@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.12-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.13-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -103,6 +103,7 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] v2.10: full onboarding for both repo kinds (§9) — guided interview on empty repos, ist/soll improvement plan, queue-not-wall deferral semantics; testing-insufficiency trigger (§3)
 - [x] v2.11: skill-load responses state version + section count (§12) — stale copies and cached sessions become visible immediately
 - [x] v2.12: production payload hygiene (§8) — dev deps/tooling never ship, prod image references pinned, registry-image deploys preferred
+- [x] v2.13: polycheck setup loop + partial-profile honesty (§6/§9/§134) — drive installs from the doctor profile plan, re-verify readiness before scanning, report a partial deep as partial (polycheck 0.3.14 coverage block)
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
 - [x] A/B adherence baseline (skill vs no-skill, 20+20 real repos): 18/20 → 20/20 resolved, more verification at zero overhead — see Measured results
 - [x] Codex CLI and pi targets (verified against their docs: `~/.agents/skills` / `~/.codex/AGENTS.md`, `~/.pi/agent/skills` / `~/.pi/agent/AGENTS.md`)
