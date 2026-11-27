@@ -78,6 +78,8 @@ Honest caveats: n is small — suggestive, not conclusive; counting methods diff
 
 [**polycheck**](https://github.com/Phhofm/polycheck) — same author's static-analysis orchestrator (19 analyzers: ruff, mypy, eslint, tsc, gitleaks, scb-check AI-slop metrics, SonarQube via sonarless → one structured report the LLM triages instead of re-reading source). The skill wires the loop: `--profile deep` once per codebase (onboarding), `--profile pr` on every change afterwards, `polycheck baseline` so later runs judge only new findings, and the pre-push hook as the mechanical gate. Decline is always fine. Both tools are MIT and work standalone — polycheck does the cheap exhaustive pass, vibecode keeps the LLM disciplined.
 
+[**vibecode-harness**](https://github.com/Phhofm/vibecode-harness) — one command that sets up both: clones this repo, pipx-installs polycheck, wires the skill + MCP config into your detected agent(s), and smoke-tests the verifier fleet (`polycheck verify-tools`).
+
 ## Provenance
 
 Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers (TDD, debugging, verification), i-have-adhd, context-mode, VibeSec — plus my own field-tested rules (visual/UX verification, isolated environments, docs discipline, long-running-job resilience, the Phips companion, the harness-capability ladder). Standalone by design: nothing else required.
