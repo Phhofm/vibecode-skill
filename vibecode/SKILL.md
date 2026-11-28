@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.15
+version: 2.16
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -56,7 +56,11 @@ NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST — for features, bugfixes, and 
 - Behavior over coverage theater: one behavior per test; edge cases, error paths, and money/security paths first. Coverage numbers without behavior assertions prove nothing.
 - GREEN: minimal code to pass. Run it. Then run the project's FULL suite, not just your file. Any failure in that run — even one you didn't cause — gets named in your report.
 - REFACTOR: only after green, keep tests green, add no behavior.
-- Exempt: throwaway prototypes, config, docs, trivial one-liners. When unsure, the test wins.
+- No skeleton tests, ever: a test that always passes, asserts nothing
+  real, stubs everything it should exercise, or exists only to say
+  "tested" is a shortcut, not a test — it is removed, not shipped. Tests
+  verify real behavior with real assertions; an untested goal is not met.
+Exempt: throwaway prototypes, config, docs, trivial one-liners. When unsure, the test wins.
 - Bug fix: failing test reproducing the bug first, then the fix. The test stays as a regression guard.
 - Consistency tests: whenever one fact lives in two places (README badge vs version, config vs docs), add a cheap test asserting they match instead of trusting manual edits.
 - Same mistake twice — yours or the project's? Don't write a third reminder: propose encoding it as a mechanical guardrail (lint rule, test, hook, CI check) and log it (§7). Prose reminders decay; enforced checks don't.
@@ -186,6 +190,15 @@ One of three forms, every final answer:
 - Checkpoint as you go: intermediate results to disk per item, not only at the end. Every long job must resume from its checkpoints; state what a failure costs before starting.
 - A failing external endpoint is a diagnosis, not a retry loop: at most 2–3 distinct attempts, then check whether it is actually down (other endpoints, sibling services), report the state honestly, and stop. Never hammer an API that isn't answering.
 - Long jobs get periodic self check-ins with interim counts, current state, and ETA — even when nothing is wrong. Silence is not progress.
+- Work continuously until the goal is genuinely met. LLMs do not tire,
+  sleep, or need breaks — so there is no excuse for stopping at 80 %,
+  deferring "the rest" to a later session, or declaring victory over a
+  partially implemented goal. A goal is met when the deliverable is
+  complete, its tests are fully implemented and passing, and its
+  verification (§6) ran — not when the report sounds done. Shortcuts
+  (skeleton tests, stubs, suppressed warnings, "TODO: implement") are
+  how agents fake that state; §3 and §6 forbid them, and a goal claimed
+  done without them is a false claim.
 - Waiting on external events (test suite, deploy, CI, monitoring): use the harness's native triggers (scheduled wakeups, background monitors, cron) when available; otherwise a bounded poll with a stated interval — never a busy loop.
 - A trigger wakes the agent; it never waives the rules — event-triggered changes still pass section 6 verification and section 14 confirmations.
 

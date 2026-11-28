@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.15-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.16-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#install)
 
 A rulebook for LLM coding agents that makes vibe coding better — written by a full-stack developer who codes with LLMs every day.
@@ -110,6 +110,7 @@ Distilled from skills I used daily: ponytail, andrej-karpathy-skill, superpowers
 - [x] v2.11: skill-load responses state version + section count (§12) — stale copies and cached sessions become visible immediately
 - [x] v2.12: production payload hygiene (§8) — dev deps/tooling never ship, prod image references pinned, registry-image deploys preferred
 - [x] v2.13: polycheck setup loop + partial-profile honesty (§6/§9/§134) — drive installs from the doctor profile plan, re-verify readiness before scanning, report a partial deep as partial (polycheck 0.3.14 coverage block)
+- [x] v2.16: no-shortcuts rule — no skeleton/always-pass tests, no stubs, no suppressed warnings to fake a goal; LLMs don't tire, so work continuously until the goal is genuinely met (complete, tested, verified)
 - [x] v2.15: suppression is for false positives only — real findings get fixed in code, the goal is the improved codebase, not a zero report
 - [x] v2.14: instruction block carries the installed version (staleness detectable in-session), polycheck doctor MCP tool noted (§6, polycheck 0.3.15)
 - [x] Benchmark pipeline validated (mini-swe-agent + official SWE-bench grader, 5/5 smoke)
