@@ -44,11 +44,7 @@ If a rule conflicts: security wins over correctness, correctness over simplicity
 
 ## Tested on
 
-Developed and daily-driven on **Ubuntu Budgie** (Linux) inside the
-**Kilo Code** VS Code extension, with GLM models as the primary coding
-model. The skill is host- and model-agnostic by design (five install
-targets; rules don't assume a vendor) — but that is the tested home
-base, so other setups should expect less-tested edges and send reports.
+**Tested with Kilo Code VS Code Extension using GLM 5.3 Flash on Ubuntu Budgie.**
 
 ## Measured results
 
