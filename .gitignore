@@ -5,3 +5,4 @@ __pycache__/
 logs/
 openai__*.json
 polycheck-reports/
+.mypy_cache/
