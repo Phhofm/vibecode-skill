@@ -42,6 +42,14 @@ Platforms: Linux and macOS run `./install.sh` directly (verified under macOS's s
 
 If a rule conflicts: security wins over correctness, correctness over simplicity, simplicity over brevity. Your instructions always win over the skill.
 
+## Tested on
+
+Developed and daily-driven on **Ubuntu Budgie** (Linux) inside the
+**Kilo Code** VS Code extension, with GLM models as the primary coding
+model. The skill is host- and model-agnostic by design (five install
+targets; rules don't assume a vendor) — but that is the tested home
+base, so other setups should expect less-tested edges and send reports.
+
 ## Measured results
 
 Two A/Bs on real SWE-bench Verified instances (fixed, seeded splits), identical scaffold and instances in both arms — the only variable was the skill. Agent: [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent), graded by the official SWE-bench harness. Model: GLM-5.3-Flash served behind an OpenAI-compatible gateway.
