@@ -113,6 +113,13 @@ for name in "${SELECTED[@]}"; do
     echo "unknown target: $name (kilo|claude|opencode|pi|codex)"; exit 1
   fi
   IFS='|' read -r dir instr root <<< "$info"
+  if [ $# -gt 0 ]; then
+    # Explicitly named host: install even on a machine where the agent
+    # directory does not exist yet (the vibecode-harness bootstrap and
+    # fresh setups rely on this — "install.sh kilo" means "install for
+    # kilo", not "install for kilo if I already have it").
+    mkdir -p "$root"
+  fi
   if [ -d "$root" ]; then
     mkdir -p "$dir"
     rm -rf "${dir:?}/$SRC"
