@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.23
+version: 2.24
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -139,6 +139,9 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Dev stack mirrors production shape (same services/images where feasible) so "works here" transfers to deploy.
 - Same shape, different payload: production artifacts (images, packages, server deploys) carry only what production needs — dev dependencies live in dev dependency groups, build-time deps in multi-stage build steps, and test fixtures, reports, and dev compose files never ship.
 - Pin production image references (immutable version or digest, never `:latest`) — same rule as CI actions; a server pulling a built registry image beats building from source on the machine.
+- Deployment has its own default — build locally, push registry-tagged
+  (commit hash), pull on a clean server: load
+  `references/deployment.md` when shipping is discussed.
 
 ## 9. Git workflow
 

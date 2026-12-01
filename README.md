@@ -1,7 +1,7 @@
 # vibecode-skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.23-blue.svg)](vibecode/SKILL.md)
+[![Version](https://img.shields.io/badge/version-2.24-blue.svg)](vibecode/SKILL.md)
 [![Works with](https://img.shields.io/badge/works%20with-Kilo%20%7C%20Claude%20Code%20%7C%20opencode%20%7C%20Codex%20CLI%20%7C%20pi-green.svg)](#quickstart)
 
 An operating rulebook for AI coding agents that turns vibe coding into disciplined engineering — and loads reliably in every new session.
