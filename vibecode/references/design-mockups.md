@@ -42,6 +42,24 @@ improvement pass on an existing site/app — before touching app source.
    gets a targeted revision of the picked variant. Mockups approximate
    the app's real constraints — say what the mockup does not yet cover.
 
+## Scan reports — render what polycheck found
+
+After a polycheck run (default or deep), the findings are not a wall
+of text — render them:
+
+1. Read `polycheck-reports/polycheck-report.json` — its
+   `summary.severity_by_tool` (per-tool C/H/M/L/I) and
+   `summary.by_severity` are the report's post-dedupe truth.
+2. Build one inline HTML page (the harness's chat render): severity
+   cards (Critical/High/Medium/Low counts), a per-tool table with
+   C/H/M/L columns and durations, and the top 3–5 Critical/High
+   findings with `file:line`.
+3. Keep it honest: the numbers come from the report, never from
+   memory — and per-tool counts are post-dedupe (the report's
+   `final_count`, not the tool's raw `finding_count`).
+4. Pair the graphic with the triage walk-through: the ranked fix plan
+   comes from the report's markdown file, not from the graphic.
+
 Sources distilled: Anthropic's frontend-design skill (Apache-2.0,
 github.com/anthropics/skills) and the steering-vocabulary idea from
 pbakaus/impeccable (Apache-2.0) — markdown rules only, no external
