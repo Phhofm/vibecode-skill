@@ -14,9 +14,16 @@ improvement pass on an existing site/app — before touching app source.
    1440×900 and mobile 390×844 (or the user's screenshots). Read the
    real UI before proposing anything: critique what IS, not what you
    imagine.
-3. **Build 2–3 distinct variants** as standalone single-file HTML/CSS
+3. **Ground the design in the subject**: identify what the product is,
+   who it is for, and what the page's primary job is — the industry's
+   vernacular is where distinctiveness comes from (a toy for kids reads
+   nothing like a dashboard for financial analysts).
+4. **Build 2–3 distinct variants** as standalone single-file HTML/CSS
    pages — real copy in the user's conversation language, realistic
-   data (never lorem), every state the flow needs.
+   data (never lorem), every state the flow needs. Before building,
+   run the plan-stage check: if any part reads like the generic
+   default you would produce for any similar page, revise the plan
+   itself and say what changed.
 4. **Make them interactive where it carries the design**: working
    nav/tabs/chips that jump or scroll, collapsible sections, resizable
    panels, hover states. A clickable prototype communicates more than
@@ -30,16 +37,56 @@ improvement pass on an existing site/app — before touching app source.
    then render.
 7. **Label one recommendation** — which variant and why, one line.
 8. **The pick gate**: present the variants and stop. The user picks;
-   only then does app source change. Mockups approximate the app's
-   real constraints — say what the mockup does not yet cover.
+   only then does app source change. After the pick, the user steers
+   in plain words — "bolder", "quieter", "distill" — and each word
+   gets a targeted revision of the picked variant. Mockups approximate
+   the app's real constraints — say what the mockup does not yet cover.
 
-## Anti-template rules
+Sources distilled: Anthropic's frontend-design skill (Apache-2.0,
+github.com/anthropics/skills) and the steering-vocabulary idea from
+pbakaus/impeccable (Apache-2.0) — markdown rules only, no external
+binaries.
 
-- No generic ALL-CAPS eyebrow labels over every heading.
+## Design craft
+
+- **Spend boldness in one place**: one element carries the memorable
+  move, everything around it stays quiet and disciplined.
+- **Typography carries the personality**: one family or two clearly
+  distinct ones, chosen deliberately for this brief; line lengths
+  under ~80 characters; type used as a display element acts, not
+  delivers.
+- **Motion sparingly**: one orchestrated moment (a page-load reveal)
+  lands better than scattered fade-ups and hover transitions on every
+  card — that scattered look is itself a generated-page tell. Motion
+  that answers a user action (opening, expanding, confirming) is
+  welcome.
+- **Copy is design**: name things from the user's side ("manage
+  notifications", not "webhook config"); active-voice CTAs that say
+  what happens ("Save changes", not "Submit"); the same action keeps
+  the same name through the whole flow; errors state what happened
+  and how to fix it without apologizing; an empty screen is an
+  invitation to act.
+
+## Anti-template rules — the tells of a generated page
+
+- No ALL-CAPS eyebrow labels over every heading; no meta strings
+  joined with middle dots ("A · B · C"); no "WORD — fragment" labels.
+- No numbered 01/02/03 markers unless the content really is a sequence.
+- No single-word accent inside a headline (one italic/bold/colored
+  word) — the commonest generated-page tell.
+- No the SaaS-card kit: identical rounded cards, one border-radius on
+  everything, the same soft grey shadow under each, gradient washes as
+  decoration.
+- No default palettes as "choices": warm cream + serif + terracotta,
+  near-black + single acid-green accent, broadsheet hairlines with
+  zero radius — legitimate for some briefs, but only when chosen.
 - No placeholder copy ("Lorem", "Your text here") — write the real thing.
 - No decorative gradients or glassmorphism unless the brand calls for it.
 - Restraint beats decoration: one accent color, whitespace as the tool.
 - Typography hierarchy: 2–3 sizes per view, deliberate.
+- Watch CSS selector specificity: generated classes that cancel each
+  other out (a `.section` padding vs an element `.cta` margin) are a
+  quiet layout-breaker.
 
 ## Honesty
 
