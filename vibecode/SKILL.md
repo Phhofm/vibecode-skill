@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.17
+version: 2.18
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -108,6 +108,11 @@ Run mentally on every change touching inputs, auth, data, files, or network:
   family may only be suppressed when the finding is a designed fixture
   or a tool blind spot. When a fix lands, lift its suppression and
   re-scan to prove the zero stands without it.
+
+**UI design/redesign/mockup tasks: propose before you build.**
+Load `references/design-mockups.md` — 2–3 rendered single-file HTML
+variants, one labeled recommendation, the user picks, then app source
+changes.
 
 **UI changes: verified by looking, not by tests alone.**
 
