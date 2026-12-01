@@ -16,6 +16,13 @@ project reaches the point where it should run on a server.
 - **Build locally, push to the registry.** Production images are built
   on the dev machine and pushed to the GitLab container registry —
   never built on the server.
+- **Test the built image before tagging it.** The prod image runs
+  locally against the dev compose stack — a containerized local
+  database (e.g. MariaDB) with mockup/simulated data, never the live
+  one. Smoke test: healthcheck green, the primary flow works (browser
+  pass per visual-ux.md when a tool is available). The image that
+  passed is the image that ships — same digest, no rebuild between
+  test and push.
 - **Tag every image with the commit hash** (plus the semantic version):
   a bad deploy rolls back with a `docker compose pull` of the previous
   tag and `up -d`. Rollback is a two-command story, not an
