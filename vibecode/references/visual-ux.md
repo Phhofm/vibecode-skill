@@ -6,6 +6,9 @@ Load when: a change touches UI, or a completion claim covers anything a user see
 
 1. Run the app in dev mode (or emulator for mobile), seed realistic data (fixtures, not lorem).
 2. Open it with a browser tool (Playwright if available). Screenshots go to files, never raw into the conversation.
+3. Dynamic app? Wait for the network to settle before judging — a
+   screenshot taken mid-load reads as broken UI that isn't. Inspect
+   the rendered state first (reconnaissance-then-action), then act.
 
 ## The pass — as a user, not as a developer
 

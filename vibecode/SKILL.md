@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.19
+version: 2.20
 author: Philip Hofmann (Phips)
 license: MIT
 description: >

@@ -77,6 +77,8 @@ binaries.
 - No the SaaS-card kit: identical rounded cards, one border-radius on
   everything, the same soft grey shadow under each, gradient washes as
   decoration.
+- No Inter for everything, purple-to-blue gradients, rounded-square
+  icon tiles above every heading — the other half of the default kit.
 - No default palettes as "choices": warm cream + serif + terracotta,
   near-black + single acid-green accent, broadsheet hairlines with
   zero radius — legitimate for some briefs, but only when chosen.
