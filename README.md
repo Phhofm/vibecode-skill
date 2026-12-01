@@ -10,7 +10,7 @@ An operating rulebook for AI coding agents that turns vibe coding into disciplin
 
 Coding with LLMs breaks down when you have to re-paste the same rules into every chat, and agents still skip tests, over-engineer, or claim success without verifying.
 
-`vibecode-skill` distills field-tested engineering habits into a single rulebook so every session starts with the same standards automatically.
+`vibecode-skill` distills field-tested engineering habits into a single rulebook so every session starts with the same standards automatically. The skill also renders polycheck scan reports as visual summaries and proposes design mockups before any UI code changes (see the skill's `references/`).
 
 ## How It Works
 
@@ -60,4 +60,4 @@ Re-run `./install.sh` after pulling updates.
 
 ## Documentation
 
-See **[DOCS.md](DOCS.md)** for exact per-agent install paths, platform notes (macOS `bash 3.2` / Windows WSL & Git Bash), full SWE-bench evaluation tables, and the v1.4–v2.17 roadmap.
+See **[DOCS.md](DOCS.md)** for exact per-agent install paths, platform notes (macOS `bash 3.2` / Windows WSL & Git Bash), full SWE-bench evaluation tables, and the v1.4–v2.22 roadmap.
