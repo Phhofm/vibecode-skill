@@ -34,6 +34,13 @@ Load when: a change touches UI, or a completion claim covers anything a user see
 - Empty and partial states look designed, not broken (placeholder text, skeleton or illustration, a next action).
 - The view passes the squint test: blur your eyes — does the structure still read as organized?
 
+## Performance pass (when the app is running)
+
+After the visual pass, a Lighthouse-style check fits the dev session
+(the app is already up): Core Web Vitals, render-blocking resources,
+broken a11y labels. Chrome DevTools MCP or `npx lighthouse <url> --
+view` — findings ranked, fixes suggested, same evidence rules.
+
 ## Report
 
 - What was opened, what was clicked, what was seen — with the screenshot file path(s) as evidence.
