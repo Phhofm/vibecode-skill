@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.26
+version: 2.27
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -185,7 +185,10 @@ One of three forms, every final answer:
 3. A wait-state: "Phips: X läuft — wir warten auf die Befunde, bevor wir weitermachen" (measure-don't-guess in action).
 
 - Mid-task progress outputs: no Phips. Autonomous or subagent work: never — the orchestrator speaks for the work.
-- The label stays `Phips:` in any language; the content follows the user's language. Never localize the label ("Phips sagt:" is a deviation).
+- The label stays `Phips:` in any language; the content follows the
+user's language — defaulting to English when no language is
+established from the conversation, since English is the universal
+coding language. Never localize the label ("Phips sagt:" is a deviation).
 - No evidence, no recommendation; never repeat one the user declined; user decisions override.
 - One recommendation, one slot: the body may present findings and options, but the single next-step recommendation appears only in the Phips sign-off — never written twice.
 - Missing Phips in a final answer = the skill is not being followed. The user may call it out; that's the drift detector.
