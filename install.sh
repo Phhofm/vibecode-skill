@@ -22,13 +22,48 @@ VERSION=$(grep -m1 '^version:' "$SRC/SKILL.md" | awk '{print $2}')
 # docs: pi — docs.pi.dev/latest/configuration (agent dir ~/.pi/agent);
 # codex — developers.openai.com/codex/skills (USER skills in ~/.agents/skills)
 # and learn.chatgpt.com AGENTS.md guide (~/.codex/AGENTS.md).
+_pick_candidate() {
+  # $1 = pipe-separated candidate base dirs. First match wins:
+  # 1) a candidate whose skills dir already exists (a real install),
+  # 2) a candidate whose base dir exists (a configured home),
+  # 3) the first candidate (created fresh for new setups).
+  # Empty entries (unset env overrides) are skipped. Paths with spaces
+  # survive: the candidates are iterated line-wise, never word-split.
+  # The iteration runs in the main shell (no pipeline subshell): a
+  # subshell's exit 0 stops only its own pipeline and the function
+  # falls through — emitting the winner twice (found live).
+  local c cands="$1"
+  while [ -n "$cands" ]; do
+    c="${cands%%|*}"
+    if [ "$c" = "$cands" ]; then cands=""; fi
+    cands="${cands#*|}"
+    if [ -z "$c" ]; then continue; fi
+    if [ -d "$c/skills" ]; then printf '%s\n' "$c"; return 0; fi
+  done
+  cands="$1"
+  while [ -n "$cands" ]; do
+    c="${cands%%|*}"
+    if [ "$c" = "$cands" ]; then cands=""; fi
+    cands="${cands#*|}"
+    if [ -z "$c" ]; then continue; fi
+    if [ -d "$c" ]; then printf '%s\n' "$c"; return 0; fi
+  done
+  printf '%s\n' "${1%%|*}"
+}
+
 target_info() {
+  # Candidate lists are probed in order — LLM agents and distro
+  # packages install their dirs in different locations (kilo lives at
+  # ~/.config/kilo on some machines and ~/.kilo on others; found live
+  # on a real machine 2026-12-02). Per-agent env overrides
+  # (KILO_DIR, CLAUDE_DIR, ...) win over every candidate.
+  local base
   case "$1" in
-    kilo)     echo "$HOME/.kilo/skills|$HOME/.kilo/AGENTS.md|$HOME/.kilo" ;;
-    claude)   echo "$HOME/.claude/skills|$HOME/.claude/CLAUDE.md|$HOME/.claude" ;;
-    opencode) echo "$HOME/.config/opencode/skills|$HOME/.config/opencode/AGENTS.md|$HOME/.config/opencode" ;;
-    pi)       echo "$HOME/.pi/agent/skills|$HOME/.pi/agent/AGENTS.md|$HOME/.pi/agent" ;;
-    codex)    echo "$HOME/.agents/skills|$HOME/.codex/AGENTS.md|$HOME/.codex" ;;
+    kilo)     base=$(_pick_candidate "${KILO_DIR:+$KILO_DIR|}$HOME/.kilo|$HOME/.config/kilo");     echo "$base/skills|$base/AGENTS.md|$base" ;;
+    claude)   base=$(_pick_candidate "${CLAUDE_DIR:+$CLAUDE_DIR|}$HOME/.claude");                  echo "$base/skills|$base/CLAUDE.md|$base" ;;
+    opencode) base=$(_pick_candidate "${OPENCODE_DIR:+$OPENCODE_DIR|}$HOME/.config/opencode");     echo "$base/skills|$base/AGENTS.md|$base" ;;
+    pi)       base=$(_pick_candidate "${PI_DIR:+$PI_DIR|}$HOME/.pi/agent");                        echo "$base/skills|$base/AGENTS.md|$base" ;;
+    codex)    base=$(_pick_candidate "${CODEX_DIR:+$CODEX_DIR|}$HOME/.codex");                     echo "$HOME/.agents/skills|$base/AGENTS.md|$base" ;;
     *)        return 1 ;;
   esac
 }

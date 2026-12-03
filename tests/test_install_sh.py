@@ -23,8 +23,10 @@ REPO_VERSION = (
 )
 
 
-def run_script(home: Path, *args: str) -> subprocess.CompletedProcess:
+def run_script(home: Path, *args: str, env_extra: dict | None = None) -> subprocess.CompletedProcess:
     env = {"HOME": str(home), "PATH": os.environ["PATH"]}
+    if env_extra:
+        env.update(env_extra)
     return subprocess.run(
         ["bash", str(INSTALL), *args],
         env=env,
@@ -176,3 +178,47 @@ def test_check_fails_when_block_version_is_stale(tmp_path: Path):
     assert check.returncode == 1, check.stdout + check.stderr
     assert "block" in (check.stdout + check.stderr).lower()
     assert "stale" in (check.stdout + check.stderr).lower()
+
+# --- path probing (the laptop failure mode: kilo lives at
+# ~/.config/kilo on real machines while ~/.kilo is the legacy default) ---
+
+
+def test_kilo_probe_prefers_existing_skills_dir(tmp_path: Path):
+    """Both locations exist: the one with an installed skills dir wins —
+    an empty legacy dir must not shadow a real install."""
+    (tmp_path / ".kilo").mkdir()
+    real = tmp_path / ".config" / "kilo" / "skills" / "vibecode"
+    real.mkdir(parents=True)
+    (real / "SKILL.md").write_text("name: vibecode\n")
+
+    assert run_script(tmp_path, "kilo").returncode == 0
+    assert (tmp_path / ".config" / "kilo" / "skills" / "vibecode" / "SKILL.md").exists()
+    assert not (tmp_path / ".kilo" / "skills" / "vibecode" / "SKILL.md").exists(), (
+        "the empty legacy dir must not receive the install"
+    )
+
+
+def test_kilo_probe_falls_back_to_legacy_when_only_legacy_exists(tmp_path: Path):
+    (tmp_path / ".kilo").mkdir()
+    assert run_script(tmp_path, "kilo").returncode == 0
+    assert (tmp_path / ".kilo" / "skills" / "vibecode" / "SKILL.md").exists()
+    assert not (tmp_path / ".config" / "kilo").exists(), "no second location invented"
+
+
+def test_kilo_probe_fresh_setup_creates_legacy_default(tmp_path: Path):
+    assert run_script(tmp_path, "kilo").returncode == 0
+    assert (tmp_path / ".kilo" / "skills" / "vibecode" / "SKILL.md").exists()
+
+
+def test_kilo_dir_env_override_wins(tmp_path: Path):
+    override = tmp_path / "custom" / "kilo"
+    assert run_script(tmp_path, "kilo", env_extra={"KILO_DIR": str(override)}).returncode == 0
+    assert (override / "skills" / "vibecode" / "SKILL.md").exists()
+    assert not (tmp_path / ".kilo" / "skills").exists(), "the override beats the default"
+
+
+def test_check_reports_probed_location(tmp_path: Path):
+    (tmp_path / ".config" / "kilo").mkdir(parents=True)
+    check = run_script(tmp_path, "--check", "kilo")
+    assert check.returncode == 1, check.stdout + check.stderr  # nothing installed yet
+    assert ".config/kilo" in check.stdout, "the check reports the probed location"

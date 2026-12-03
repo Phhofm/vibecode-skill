@@ -24,7 +24,7 @@ Every rule follows one strict precedence: **security > correctness > simplicity 
 ## What It Is / Best Used For
 
 - **Standalone skill + installer:** Works on its own with **Kilo Code, Claude Code, OpenCode, Codex CLI, and pi**.
-- **Pairs with [polycheck](https://github.com/Phhofm/polycheck):** Wires the onboarding deep scan (22 bundled analyzers), `pr` change-only checks, `baseline`, and pre-push gate.
+- **Pairs with [polycheck](https://github.com/Phhofm/polycheck):** Wires the onboarding deep scan (28 bundled analyzers), `pr` change-only checks, `baseline`, and pre-push gate.
 - **Want both in one command?** Use **[vibecode-harness](https://github.com/Phhofm/vibecode-harness)** to install and wire `vibecode-skill` + `polycheck` together.
 
 ## Quickstart
