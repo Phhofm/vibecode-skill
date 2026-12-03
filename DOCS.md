@@ -29,11 +29,17 @@ If rules conflict: **security > correctness > simplicity > brevity**. Your instr
 
 | Target | Detection Root | Skills Directory | Instruction File |
 |--------|---------------|------------------|------------------|
-| `kilo` | `~/.kilo` | `~/.kilo/skills/vibecode` | `~/.kilo/AGENTS.md` |
+| `kilo` | `~/.kilo` *(legacy; `~/.config/kilo` probed too — first with a skills dir wins)* | `~/.kilo/skills/vibecode` | `~/.kilo/AGENTS.md` |
 | `claude` | `~/.claude` | `~/.claude/skills/vibecode` | `~/.claude/CLAUDE.md` |
 | `opencode` | `~/.config/opencode` | `~/.config/opencode/skills/vibecode` | `~/.config/opencode/AGENTS.md` |
 | `pi` | `~/.pi/agent` | `~/.pi/agent/skills/vibecode` | `~/.pi/agent/AGENTS.md` |
-| `codex` | `~/.codex` | `~/.agents/skills/vibecode` | `~/.codex/AGENTS.md` |
+| `codex` | `~/.codex` | `~/.agents/skills/vibecode` *(independent of the base dir)* | `~/.codex/AGENTS.md` |
+
+All base dirs are **candidate lists probed in order** (first with a
+`skills` dir, then first existing, then created fresh) with per-agent
+env overrides winning over every candidate: `KILO_DIR`, `CLAUDE_DIR`,
+`OPENCODE_DIR`, `PI_DIR`, `CODEX_DIR`. The probing mirrors between
+install.sh and the harness bootstrap (consistency-tested).
 
 Passing an explicit host name (e.g. `./install.sh kilo`) creates the root directory even on a fresh machine.
 
