@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.29
+version: 2.30
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -142,6 +142,9 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Deployment has its own default — build locally, push registry-tagged
   (commit hash), pull on a clean server: load
   `references/deployment.md` when shipping is discussed.
+- Setting up, wiring, verifying, updating or removing the vibecode stack
+  itself across agents (bootstrap, health, uninstall): load
+  `references/agent-setup.md`.
 
 ## 9. Git workflow
 
