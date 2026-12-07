@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.30
+version: 2.31
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -167,6 +167,8 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - If context-mode tools (`ctx_execute` / `ctx_execute_file`) are available, route through them. Otherwise redirect to a file (`cmd > /tmp/out.log 2>&1`) and extract with grep or targeted Read slices.
 - File reads for editing use the Read tool; analysis runs in a sandbox and prints findings, not raw data.
 - Browser/Playwright and MCP outputs: save to file, then index or process server-side. Never raw into context.
+- Context rot is real: attention to early rules and decisions decays as a session grows. Signals — re-reading files already read, contradicting earlier decisions, rising tool-error rate, drifted summaries. There is no meter; this is judgment.
+- When the signals stack up (or a session handled a lot), Phips recommends a handoff instead of grinding on: (1) update `DEVELOPMENT.md` — progress, decisions, the exact next step; (2) commit the work on the topic branch; push only if the suite is green — if tests are still pending, `DEVELOPMENT.md` says so explicitly; (3) give the user a continuation prompt: "Read DEVELOPMENT.md in <repo>, continue with <next step>." No new file formats — `DEVELOPMENT.md` already is the handoff file, and session start already reads it (§1).
 
 ## 11. Output shape
 

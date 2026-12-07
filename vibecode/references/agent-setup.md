@@ -65,6 +65,16 @@ scan history). The MCP server entries in kilo.jsonc / opencode.jsonc /
 .claude.json are NOT auto-edited — remove the `polycheck` block by hand
 (JSONC editing in bash without python3 is fragile).
 
+## Hard enforcement (hooks)
+
+The harness ships `hooks/` in the vibecode-harness clone:
+`session-health.sh <host>` (non-blocking session-start probe that
+closes the "instruction block without skill files" failure mode) and
+`pre-commit-main-guard.sh` (blocks direct commits on main; bypass with
+`VIBECODE_ALLOW_MAIN=1`). Wiring snippets per host live in
+`hooks/README.md` in the harness clone; the git-hook form works in
+every harness.
+
 ## Pitfalls
 
 - After `pipx ensurepath`, the current shell still lacks `~/.local/bin`
