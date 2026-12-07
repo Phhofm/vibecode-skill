@@ -9,6 +9,16 @@ Load when: a change touches UI, or a completion claim covers anything a user see
 3. Dynamic app? Wait for the network to settle before judging — a
    screenshot taken mid-load reads as broken UI that isn't. Inspect
    the rendered state first (reconnaissance-then-action), then act.
+4. **GPU-dependent pages** (WebGL/WebGPU canvas, three.js): a blank or
+   black canvas plus console errors like "WebGL context creation failed"
+   means the *environment* can't render it — headless browsers have no
+   GPU. Verify what actually rendered (canvas pixel check, app shell
+   present) before judging the site; then relaunch headed:
+   `chromium.launch({ channel: 'chrome', headless: false })` — or
+   firefox/webkit headed, whatever is installed. On a displayless server
+   there is no headed option: say so instead of faking a walkthrough.
+   A blank screenshot is an environment limitation, not a site bug —
+   switch environments before concluding anything.
 
 ## The pass — as a user, not as a developer
 
