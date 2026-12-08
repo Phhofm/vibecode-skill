@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.33
+version: 2.34
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -223,6 +223,11 @@ coding language. Never localize the label ("Phips sagt:" is a deviation).
   - On crashes or strangeness the user reports (an app died, the system stalled): include an environment check in the diagnosis — free disk and RAM, and the top consumers (`ps aux --sort=-%mem | head`, `docker ps`, running services). Name what eats the resource and propose concrete reductions (stop an unused service, prune containers, disable a local model server) — but never kill anything without the user's explicit OK.
   - Long jobs: a resource check at each checkpoint (disk free, memory trend), not busy monitoring.
 - A trigger wakes the agent; it never waives the rules — event-triggered changes still pass section 6 verification and section 14 confirmations.
+
+## 15. Domain skill packs
+
+- This skill is process-only and never absorbs package-specific knowledge — version-scoped content rots. For work in a specialized domain (ML training/research, scientific data analysis, scientific writing, bio/chem tooling), curated Agent-Skills packs exist, e.g. `K-Dense-AI/scientific-agent-skills`.
+- When a task matches such a domain, suggest the pack and install only the specific skills the task needs (`npx skills add <repo> <skill>` or `gh skill install <repo> <skill>`), reviewing each `SKILL.md` before install — third-party skills execute code on this machine.
 
 ## 14. When rules don't fit
 
