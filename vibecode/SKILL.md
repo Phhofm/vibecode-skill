@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.32
+version: 2.33
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -217,6 +217,11 @@ coding language. Never localize the label ("Phips sagt:" is a deviation).
   how agents fake that state; §3 and §6 forbid them, and a goal claimed
   done without them is a false claim.
 - Waiting on external events (test suite, deploy, CI, monitoring): use the harness's native triggers (scheduled wakeups, background monitors, cron) when available; otherwise a bounded poll with a stated interval — never a busy loop.
+- Resource guard — critical states only, not perf-nitpicking. High CPU/GPU from the task itself (training, inference, compilation, parallel tests) is the work, never a warning. What IS a warning: resource exhaustion risk that can crash the machine or other apps.
+  - Disk, before heavy writes (datasets, model downloads, container builds, large test artifacts): check free space (`df -h` / `du`), estimate the size of what the job will create, and refuse to start a job that would leave the disk near full — an OS at 0 bytes free is a system-wide failure, not a task failure. Stream or batch instead of materializing when possible; clean intermediate files as you go.
+  - RAM, before spawning many processes or loading bulk data: check AVAILABLE memory (`free -h` / `vm_stat`), not total; scale parallelism to the machine (16 GB does not run 32 workers), and never knowingly drive it into OOM territory.
+  - On crashes or strangeness the user reports (an app died, the system stalled): include an environment check in the diagnosis — free disk and RAM, and the top consumers (`ps aux --sort=-%mem | head`, `docker ps`, running services). Name what eats the resource and propose concrete reductions (stop an unused service, prune containers, disable a local model server) — but never kill anything without the user's explicit OK.
+  - Long jobs: a resource check at each checkpoint (disk free, memory trend), not busy monitoring.
 - A trigger wakes the agent; it never waives the rules — event-triggered changes still pass section 6 verification and section 14 confirmations.
 
 ## 14. When rules don't fit
