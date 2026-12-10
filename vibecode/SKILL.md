@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.34
+version: 2.35
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -203,6 +203,30 @@ coding language. Never localize the label ("Phips sagt:" is a deviation).
 
 ## 13. Long-running jobs
 
+- Heavy jobs — training, model export/conversion, big builds, bulk file
+  operations: anything that can allocate GBs or run long — must be
+  **bounded and isolated**, never a plain child of the agent/harness
+  process. The job shares the harness's process group and resource
+  envelope, so a memory spike lets the OS resource manager (systemd-oomd,
+  jetsam, Windows Job Objects) OOM-kill the whole group — the user's
+  editor, desktop app, or session dies with the job (real case: the
+  user's desktop app was killed twice by oomd because an agent's ONNX
+  export ran inside its scope, memory-capped but not isolated).
+- Concretely, per launch: give the job a memory limit **below** the
+  headroom the user's desktop needs to keep running, and run it in its
+  own scope via the platform primitive — Linux
+  `systemd-run --user --scope -p MemoryMax=…`, a container
+  (`docker run -m …`), macOS/Windows the equivalent (ulimit + detached
+  process group, Job Object). A memory ceiling alone is not isolation:
+  it kills the job but does not stop the job from dragging the host app
+  down through shared-scope memory pressure.
+- Estimate before launch: check free RAM/VRAM against the job's expected
+  peak, and measure the peak on the smallest representative input first —
+  the same model can need 3 GB in one runtime and 12+ GB in another
+  (PyTorch vs ONNX Runtime at identical shapes). A budget that turns out
+  too small is a finding, not a failure to work around: report it and
+  shrink the task or ask for a bigger machine — never retry bigger
+  against a desktop the user is using.
 - Before starting: health-gate dependencies, then verify the job actually started — first real output within minutes counts as evidence, an assumption does not. "It never started" is only acceptable as an immediate report, never discovered hours later.
 - Checkpoint as you go: intermediate results to disk per item, not only at the end. Every long job must resume from its checkpoints; state what a failure costs before starting.
 - A failing external endpoint is a diagnosis, not a retry loop: at most 2–3 distinct attempts, then check whether it is actually down (other endpoints, sibling services), report the state honestly, and stop. Never hammer an API that isn't answering.
