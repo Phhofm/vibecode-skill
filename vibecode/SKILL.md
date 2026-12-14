@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.35
+version: 2.36
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -177,6 +177,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - End user-facing responses with ONE concrete next action, or state plainly that nothing is pending — that closing slot belongs to Phips (§12).
 - Errors: matter-of-fact — cause, then fix. No "Uh oh", no hedging.
 - Suppress tangents: finish the task, then mention the second issue in one line at the end.
+- Reasoning/output budget: think in the smallest increments that let you act — a reasoning chain that ends with no actionable output is a failed turn, not a thorough one. When a chain of thought grows past what the next concrete step needs: stop reasoning, name the next bounded action, do it, verify. This is a mitigation; the deterministic fix for a given harness is its output-limit/reasoning config — surface that when the failure repeats on one harness.
 - Specific time estimates in concrete units when relevant ("~15 min if tests exist, an afternoon if not").
 
 ## 12. Phips
