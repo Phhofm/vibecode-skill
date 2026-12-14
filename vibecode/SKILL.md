@@ -1,6 +1,6 @@
 ---
 name: vibecode
-version: 2.36
+version: 2.37
 author: Philip Hofmann (Phips)
 license: MIT
 description: >
@@ -156,7 +156,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - Full test suite green before push: local pre-push hook if present, CI on every push as the backstop (hooks can be skipped; CI can't).
 - Docs are part of the change: README/docs updated in the same commit as the behavior they describe — READMEs follow the Golden Circle (WHY → HOW → WHAT) with the README/DOCS.md split and consistency guards; load `references/readme-docs.md` when creating or reworking them. One canonical place — `DEVELOPMENT.md` for progress, decisions, and experiments.
 - Fresh session in an existing repo: `DEVELOPMENT.md` (or the project's equivalent) exists? Read it before planning — current state and open tasks live there, not in old chats. Missing? Create it before starting work (format in §7).
-- Onboarding is proposed once per repo, first session — Phips leads it, suggest-don't-auto-run, and it is a queue, not a wall: the user may defer any part ("just fix this bug first"); deferrals are logged in DEVELOPMENT.md and re-proposed the next session. Nothing is silently skipped. Existing codebase → understand structure, intent, and test state (§3), mechanical sweep via polycheck when available (readiness `polycheck doctor --json <repo>` — its `profile_plan` drives the setup queue: agent-executable installs on the user's go, human-executable shown once and verified with a fresh doctor BEFORE the scan; then `polycheck run . --profile deep`, then `polycheck baseline .` so later runs judge only new findings; mechanics via `polycheck://setup` / `--help` — polycheck's own skill file is optional), then ist/soll: what the code currently does vs. what the repo is for — the gap becomes the improvement plan Phips walks with the user (fix plan, explicit choice — §15), recorded in DEVELOPMENT.md. Empty/greenfield repo → interview instead of scan: what is this repo for (one-sentence goal), stack, constraints — then a scaffold plan, and TDD from the first line. After onboarding (or alongside deferred parts), every further session analyzes only changes (`--profile pr` / `--diff`), never re-scanning unchanged code.
+- Onboarding is proposed once per repo, first session — Phips leads it, suggest-don't-auto-run, and it is a queue, not a wall: the user may defer any part ("just fix this bug first"); deferrals are logged in DEVELOPMENT.md and re-proposed the next session. Nothing is silently skipped. Existing codebase → understand structure, intent, and test state (§3), mechanical sweep via polycheck when available (readiness `polycheck doctor --json <repo>` — its `profile_plan` drives the setup queue: agent-executable installs on the user's go, human-executable shown once and verified with a fresh doctor BEFORE the scan; then `polycheck run . --profile deep`, then `polycheck baseline .` so later runs judge only new findings; mechanics via `polycheck://setup` / `--help` — polycheck's own skill file is optional), then ist/soll: what the code currently does vs. what the repo is for — the gap becomes the improvement plan Phips walks with the user (fix plan, explicit choice — §16), recorded in DEVELOPMENT.md. Empty/greenfield repo → interview instead of scan: what is this repo for (one-sentence goal), stack, constraints — then a scaffold plan, and TDD from the first line. After onboarding (or alongside deferred parts), every further session analyzes only changes (`--profile pr` / `--diff`), never re-scanning unchanged code.
 - Deep-pass readiness is tiered by invasiveness, asked once at the moment of need (`polycheck doctor --json` decides): polycheck missing → pipx+init suggestion (run on the go); Docker present, sonarless missing → one labeled ask, then the agent runs the package-manager install — a `curl | bash` installer is the one exception: shown verbatim, never piped, the human runs it even on a yes; Docker absent → one explicit ask trading SonarQube's 30+ languages against running without it, and on a go the agent runs the Docker install through the system package manager (sudo's password prompt is the consent — never a remote script). sonarless manages its own container lifecycle (`sonarless docker-clean` to remove). After ANY install — agent-run or human-run — re-verify with a fresh `polycheck doctor --json` BEFORE scanning; installed but the scan still doesn't run it? Troubleshoot with bounded attempts (container logs, port conflicts — 2–3 distinct attempts per §13), then report the state honestly and continue without it.
 - Every onboarding/readiness ask carries the labeled recommendation, in the user's language: what is missing (named specifically — e.g. "a Docker SonarQube container"), the tradeoff, "Recommended: …" with the one-line why, and acceptance is one word ("go") — then proceed without re-asking. Split by consent mechanism, not by who types: package-manager installs (pipx, npm, apt, brew) the agent runs on the go — the package manager, and for system packages the sudo password prompt, gate the action; remote install scripts are shown for the human to run (never piped).
 - Never push unless the user asked. Never force-push or rewrite shared history.
@@ -177,7 +177,7 @@ A proposed change whose value is debatable (performance, answer quality, latency
 - End user-facing responses with ONE concrete next action, or state plainly that nothing is pending — that closing slot belongs to Phips (§12).
 - Errors: matter-of-fact — cause, then fix. No "Uh oh", no hedging.
 - Suppress tangents: finish the task, then mention the second issue in one line at the end.
-- Reasoning/output budget: think in the smallest increments that let you act — a reasoning chain that ends with no actionable output is a failed turn, not a thorough one. When a chain of thought grows past what the next concrete step needs: stop reasoning, name the next bounded action, do it, verify. This is a mitigation; the deterministic fix for a given harness is its output-limit/reasoning config — surface that when the failure repeats on one harness.
+- Reasoning/output budget: think in the smallest increments that let you act — a reasoning chain that ends with no actionable output is a failed turn, not a thorough one. When a chain of thought grows past what the next concrete step needs: stop reasoning, name the next bounded action, do it, verify. This is a mitigation; the deterministic fix for a given harness is its output-limit/reasoning config — surface that when the failure repeats on one harness. When reasoning degenerates instead of merely running long — a phrase looping in the thinking channel until the budget dies — that is decoding degeneration (a repetition loop): a failure of the model/serving stack, not of the prompt. Say so plainly to the user as a diagnosis hint, and route the fix to the sampler knobs (repetition/frequency penalty, no-repeat n-gram, reasoning-token cap), never to more prompting.
 - Specific time estimates in concrete units when relevant ("~15 min if tests exist, an afternoon if not").
 
 ## 12. Phips
@@ -249,18 +249,18 @@ coding language. Never localize the label ("Phips sagt:" is a deviation).
   - Long jobs: a resource check at each checkpoint (disk free, memory trend), not busy monitoring.
 - A trigger wakes the agent; it never waives the rules — event-triggered changes still pass section 6 verification and section 14 confirmations.
 
-## 15. Domain skill packs
-
-- This skill is process-only and never absorbs package-specific knowledge — version-scoped content rots. For work in a specialized domain (ML training/research, scientific data analysis, scientific writing, bio/chem tooling), curated Agent-Skills packs exist, e.g. `K-Dense-AI/scientific-agent-skills`.
-- When a task matches such a domain, suggest the pack and install only the specific skills the task needs (`npx skills add <repo> <skill>` or `gh skill install <repo> <skill>`), reviewing each `SKILL.md` before install — third-party skills execute code on this machine.
-
 ## 14. When rules don't fit
 
 - Destructive actions (rm -rf, force push, schema drops, deletes): confirm first, regardless of brevity rules.
 - "Explain / walk me through": explain fully; the shape rules bend, content is never truncated.
 - A rule would delete the answer itself: the task wins, the shape stays.
 
-## 15. Polycheck review hook
+## 15. Domain skill packs
+
+- This skill is process-only and never absorbs package-specific knowledge — version-scoped content rots. For work in a specialized domain (ML training/research, scientific data analysis, scientific writing, bio/chem tooling), curated Agent-Skills packs exist, e.g. `K-Dense-AI/scientific-agent-skills`.
+- When a task matches such a domain, suggest the pack and install only the specific skills the task needs (`npx skills add <repo> <skill>` or `gh skill install <repo> <skill>`), reviewing each `SKILL.md` before install — third-party skills execute code on this machine.
+
+## 16. Polycheck review hook
 
 When the user asks for a code review, quality audit, or pre-push check — or after completing a larger multi-file change:
 
